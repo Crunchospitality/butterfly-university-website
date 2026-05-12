@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact — Butterfly</title>
+  <meta name="description" content="The right inbox for every kind of message. Support, trust &amp; safety, privacy, security, legal, press, and more." />
+  <meta name="theme-color" content="#0a0a10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/_legal-shared.css" />
+  <style>
+    body { font-family: 'Geist', system-ui, sans-serif; letter-spacing: -0.005em; }
+    .mono { font-family: 'Geist Mono', ui-monospace, monospace; }
+
+    .contact-list {
+      margin: 32px 0 48px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+      background: rgba(255,255,255,0.02);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .row {
+      display: grid;
+      grid-template-columns: 36px minmax(0, 1.1fr) minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 16px;
+      align-items: center;
+      padding: 16px 22px;
+      border-top: 1px solid var(--line);
+      text-decoration: none;
+      color: inherit;
+      transition: background .15s ease;
+    }
+    .row:first-child { border-top: 0; }
+    .row:hover { background: rgba(255,255,255,0.025); color: inherit; }
+    .row .ic-wrap {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.16), rgba(122,92,255,0.16));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+    .row .ic-wrap svg { width: 14px; height: 14px; stroke-width: 1.75; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .row .name {
+      font-size: 14px; font-weight: 600; color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+    .row .name .desc {
+      display: block; font-size: 12px; color: var(--muted); font-weight: 400; margin-top: 2px; line-height: 1.4;
+    }
+    .row .addr {
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 12.5px;
+      color: #ff8fc8;
+      overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+    .row .sla {
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 11px;
+      letter-spacing: 0.02em;
+      color: var(--muted);
+      text-align: right;
+      text-transform: uppercase;
+    }
+    @media (max-width: 760px) {
+      .row { grid-template-columns: 32px 1fr; gap: 12px; padding: 14px 16px; }
+      .row .addr { grid-column: 2; font-size: 12px; }
+      .row .sla { grid-column: 2; text-align: left; font-size: 10px; }
+    }
+
+    .corporate-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+      border: 1px solid var(--line-2);
+      border-radius: 16px;
+      padding: 24px 28px;
+      margin: 24px 0;
+    }
+    .corporate-card h3 {
+      margin: 0 0 16px;
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .corporate-card dl {
+      margin: 0;
+      display: grid; grid-template-columns: 140px 1fr;
+      gap: 6px 16px;
+      font-size: 13.5px;
+    }
+    @media (max-width: 540px) { .corporate-card dl { grid-template-columns: 1fr; } }
+    .corporate-card dt { color: var(--muted); }
+    .corporate-card dd { margin: 0; color: var(--ink); }
+
+    .social-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+    .social-row a {
+      padding: 8px 14px; border-radius: 999px;
+      background: rgba(255,255,255,0.04); border: 1px solid var(--line-2);
+      color: var(--ink); text-decoration: none;
+      font-family: 'Geist Mono', ui-monospace, monospace;
+      font-size: 12px; letter-spacing: 0.01em;
+      display: inline-flex; align-items: center; gap: 8px;
+      transition: background .15s ease;
+    }
+    .social-row a svg { width: 13px; height: 13px; stroke-width: 1.75; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+    .social-row a:hover { background: rgba(255,255,255,0.08); }
+
+    h2 { font-size: 20px; letter-spacing: -0.02em; margin: 36px 0 8px; font-weight: 600; }
+    .legal-hero h1 { letter-spacing: -0.045em; font-weight: 500; }
+    .legal-hero p { font-size: 15px; }
+
+    .phish-note {
+      margin-top: 40px;
+      padding: 14px 18px;
+      border: 1px dashed var(--line-2);
+      border-radius: 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .phish-note strong { color: var(--ink); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap-wide nav-inner">
+    <a class="brand" href="/"><div class="logo">🦋</div><span>Butterfly</span></a>
+    <div class="nav-links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/">← Back</a>
+    </div>
+  </div>
+</nav>
+
+<header class="legal-hero">
+  <div class="wrap">
+    <span class="eyebrow mono">Contact</span>
+    <h1>The right inbox <span class="serif">for every message.</span></h1>
+    <p style="max-width: 560px; margin-top: 14px; color: var(--muted);">Pick the inbox that matches what you need. A real person reads every channel.</p>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap">
+
+    <div class="contact-list">
+      <a class="row" href="mailto:hello@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+        <span class="name">Support &amp; general<span class="desc">Bugs, login issues, missing chats, anything broken — and "just saying hi."</span></span>
+        <span class="addr">hello@butterflyapp.co</span>
+        <span class="sla">1 business day</span>
+      </a>
+      <a class="row" href="mailto:partnerships@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M16 11V3H8v8l-4 4v6h16v-6z"/><path d="M8 15h8"/></svg></span>
+        <span class="name">Business &amp; partnerships<span class="desc">Venues, sponsorships, brand collabs, distribution, integrations, anything commercial.</span></span>
+        <span class="addr">partnerships@butterflyapp.co</span>
+        <span class="sla">2 business days</span>
+      </a>
+      <a class="row" href="mailto:campus@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+        <span class="name">Campus founders<span class="desc">Student leaders bringing Butterfly to a new school. Or use the apply form at /#apply.</span></span>
+        <span class="addr">campus@butterflyapp.co</span>
+        <span class="sla">5 business days</span>
+      </a>
+      <a class="row" href="mailto:trust@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></span>
+        <span class="name">Trust &amp; safety<span class="desc">Report harassment, threats, impersonation, content involving minors. Appeals welcome.</span></span>
+        <span class="addr">trust@butterflyapp.co</span>
+        <span class="sla">Within hours</span>
+      </a>
+      <a class="row" href="mailto:legal@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M14 3v5h5"/><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/></svg></span>
+        <span class="name">Privacy, legal &amp; DMCA<span class="desc">CCPA / GDPR requests, account deletion, subpoenas, copyright takedowns, law enforcement.</span></span>
+        <span class="addr">legal@butterflyapp.co</span>
+        <span class="sla">5 business days</span>
+      </a>
+      <a class="row" href="mailto:security@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-4 9-8 10-4-1-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></span>
+        <span class="name">Security disclosure<span class="desc">Responsible vulnerability disclosure. Safe harbor when acting in good faith.</span></span>
+        <span class="addr">security@butterflyapp.co</span>
+        <span class="sla">3 business days</span>
+      </a>
+      <a class="row" href="mailto:press@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 9h3a1 1 0 0 1 1 1v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2"/><line x1="7" y1="9" x2="13" y2="9"/><line x1="7" y1="13" x2="13" y2="13"/></svg></span>
+        <span class="name">Press &amp; media<span class="desc">Stories, interviews, brand assets. Full press kit at /press.</span></span>
+        <span class="addr">press@butterflyapp.co</span>
+        <span class="sla">1 business day</span>
+      </a>
+      <a class="row" href="mailto:careers@butterflyapp.co">
+        <span class="ic-wrap"><svg viewBox="0 0 24 24"><path d="M5 12l-2 9h18l-2-9"/><path d="M16 8a4 4 0 0 0-8 0"/><path d="M12 4v8"/></svg></span>
+        <span class="name">Careers<span class="desc">Open applications, even if your role isn't listed. Roles live at /careers.</span></span>
+        <span class="addr">careers@butterflyapp.co</span>
+        <span class="sla">5 business days</span>
+      </a>
+    </div>
+
+    <h2>Corporate</h2>
+    <div class="corporate-card">
+      <h3>Butterfly Social Network, Inc.</h3>
+      <dl>
+        <dt>Entity</dt><dd>Delaware C corporation</dd>
+        <dt>Headquarters</dt><dd>Los Angeles, California</dd>
+        <dt>Mailing address</dt><dd><em>Available on request via legal@butterflyapp.co</em></dd>
+        <dt>Registered agent</dt><dd><em>On record with the Delaware Division of Corporations</em></dd>
+      </dl>
+    </div>
+
+    <h2>Find us elsewhere</h2>
+    <div class="social-row">
+      <a href="https://www.instagram.com/butterfly_usc" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>@butterfly_usc</a>
+      <a href="https://www.instagram.com/butterfly_losangeles" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>@butterfly_losangeles</a>
+      <a href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16 2c.5 1.5 0 3-1 4M14 7c-2 0-4 1.5-5 1.5S6 7 4 7c-3 0-3 4-3 6 0 4 3 9 5 9s2-1 4-1 2 1 4 1 5-5 5-9c0-2 0-6-3-6-2 0-3 1.5-5 1.5"/></svg>App Store</a>
+    </div>
+
+    <p class="phish-note"><strong>Heads up:</strong> we will never ask for your password or 2FA codes by email. If you receive a message claiming to be from Butterfly that asks for those, forward it to <a href="mailto:security@butterflyapp.co" style="color:#ff8fc8;">security@butterflyapp.co</a>.</p>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap-wide row">
+    <span>© 2026 Butterfly Social Network, Inc. · A Delaware corporation</span>
+    <div class="links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

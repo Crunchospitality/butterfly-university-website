@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>About — Butterfly</title>
+  <meta name="description" content="Butterfly is a class-chat and campus-social network for verified college students. Built at USC, now at UCLA, expanding from there." />
+  <meta name="theme-color" content="#0a0a10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/_legal-shared.css" />
+  <style>
+    .hero-about {
+      padding: 96px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .aurora {
+      position: absolute; inset: -10% -10% -20% -10%;
+      pointer-events: none; z-index: 0;
+      filter: blur(80px);
+      opacity: 0.45;
+    }
+    .aurora::before, .aurora::after { content: ""; position: absolute; border-radius: 50%; }
+    .aurora::before { width: 600px; height: 600px; background: radial-gradient(circle, #ff5cad 0%, transparent 60%); top: -180px; left: -120px; }
+    .aurora::after { width: 700px; height: 700px; background: radial-gradient(circle, #5cd1ff 0%, transparent 60%); top: -120px; right: -200px; }
+    .hero-about > .wrap-wide { position: relative; z-index: 1; }
+    .hero-about h1 { font-size: clamp(48px, 7vw, 92px); line-height: 0.98; letter-spacing: -0.035em; max-width: 900px; }
+    .hero-about .lede { font-size: 20px; max-width: 640px; margin-top: 28px; color: var(--muted); line-height: 1.6; }
+
+    .stats-band {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin: 80px 0 0;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+    }
+    @media (max-width: 720px) { .stats-band { grid-template-columns: repeat(2, 1fr); } }
+    .stat-cell {
+      padding: 32px 28px;
+      border-right: 1px solid var(--line);
+    }
+    .stat-cell:last-child { border-right: 0; }
+    @media (max-width: 720px) {
+      .stat-cell:nth-child(2n) { border-right: 0; }
+      .stat-cell:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+    }
+    .stat-cell .num {
+      font-size: clamp(36px, 4vw, 56px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .stat-cell .lab {
+      color: var(--muted); font-size: 13px; margin-top: 8px;
+      letter-spacing: 0.02em;
+    }
+
+    .section { padding: 120px 0; border-top: 1px solid var(--line); }
+    .section:first-of-type { border-top: 0; padding-top: 96px; }
+    .section h2 {
+      font-size: clamp(32px, 3.5vw, 44px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      max-width: 720px;
+      margin: 0 0 32px;
+      border-top: 0; padding-top: 0;
+    }
+    .section .lede {
+      font-size: 19px;
+      max-width: 680px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-top: 24px;
+    }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1.4fr; gap: 64px; align-items: start; }
+    @media (max-width: 860px) { .two-col { grid-template-columns: 1fr; gap: 32px; } }
+    .two-col h2 { margin-top: 0; }
+
+    .values { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 40px; }
+    @media (max-width: 720px) { .values { grid-template-columns: 1fr; } }
+    .value {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .value h3 {
+      font-size: 18px; margin: 0 0 10px;
+      letter-spacing: -0.01em;
+    }
+    .value p { font-size: 15px; color: var(--muted); margin: 0; }
+    .value .icon {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.18), rgba(122,92,255,0.18));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      font-size: 17px;
+      margin-bottom: 16px;
+    }
+
+    .timeline { display: flex; flex-direction: column; gap: 20px; max-width: 680px; margin-top: 40px; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 20px 0;
+      border-top: 1px solid var(--line);
+    }
+    .tl-item:first-child { border-top: 0; padding-top: 0; }
+    .tl-item .when {
+      font-size: 13px; color: var(--muted); font-weight: 600; letter-spacing: 0.02em;
+      padding-top: 2px;
+    }
+    .tl-item h4 { font-size: 17px; margin: 0 0 6px; }
+    .tl-item p { font-size: 14px; color: var(--muted); margin: 0; }
+
+    .team {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 40px;
+    }
+    @media (max-width: 720px) { .team { grid-template-columns: 1fr; } }
+    .person {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: left;
+    }
+    .person .ph {
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      display: grid; place-items: center;
+      color: #fff; font-weight: 700; font-size: 20px;
+      margin-bottom: 16px;
+    }
+    .person h4 { font-size: 16px; margin: 0; }
+    .person .role { color: var(--muted); font-size: 13px; margin: 4px 0 12px; }
+    .person p { font-size: 14px; color: var(--muted); margin: 0; line-height: 1.55; }
+
+    .quote-block {
+      background: linear-gradient(120deg, rgba(255,92,173,0.06), rgba(122,92,255,0.04));
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      padding: 48px;
+      margin: 32px 0;
+    }
+    @media (max-width: 720px) { .quote-block { padding: 32px 24px; } }
+    .quote-block .qt {
+      font-family: 'Instrument Serif', serif;
+      font-size: clamp(24px, 3vw, 36px);
+      line-height: 1.25;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+      margin: 0;
+    }
+    .quote-block .att {
+      color: var(--muted); font-size: 14px; margin-top: 24px;
+    }
+
+    .cta-band {
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+      text-align: center;
+    }
+    .cta-band h2 { margin: 0 auto 24px; max-width: none; }
+    .cta-row {
+      display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 32px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 14px 22px; border-radius: 999px;
+      font-weight: 600; font-size: 15px;
+      text-decoration: none; cursor: pointer;
+      transition: transform .15s ease;
+      border: 1px solid transparent;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #0a0a10;
+      background: linear-gradient(180deg, #fff 0%, #ece6ff 100%);
+      box-shadow: 0 12px 30px -10px rgba(255,255,255,0.4);
+    }
+    .btn-ghost {
+      color: var(--ink);
+      background: var(--card);
+      border-color: var(--line-2);
+    }
+    /* ---------- Story timeline ---------- */
+    .story-section {
+      padding: 96px 0 64px;
+      position: relative;
+    }
+    .story-head { max-width: 720px; margin: 0 0 56px; }
+    .story-line {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      padding: 24px 0;
+    }
+    .story-line::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(255,255,255,0.18) 8%, rgba(255,255,255,0.18) 92%, transparent);
+      transform: translateX(-0.5px);
+      pointer-events: none;
+    }
+    .story-step {
+      position: relative;
+      width: calc(50% - 32px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+      border: 1px solid var(--line-2);
+      border-radius: 20px;
+      padding: 0;
+      cursor: pointer;
+      transition: transform .25s cubic-bezier(.22,1,.36,1), box-shadow .3s ease, border-color .25s ease;
+      overflow: hidden;
+    }
+    .story-step.left { align-self: flex-start; }
+    .story-step.right { align-self: flex-end; }
+    .story-step:hover { border-color: rgba(255,255,255,0.28); transform: translateY(-2px); box-shadow: 0 24px 48px -24px rgba(122,92,255,0.4); }
+    .story-step[open] { border-color: rgba(255,92,173,0.45); box-shadow: 0 28px 60px -24px rgba(255,92,173,0.3), 0 0 0 1px rgba(255,92,173,0.18) inset; }
+
+    .story-step summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 22px 26px;
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      position: relative;
+    }
+    .story-step summary::-webkit-details-marker { display: none; }
+    .story-step summary::after {
+      content: "+";
+      margin-left: auto;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-2);
+      display: grid;
+      place-items: center;
+      font-size: 18px;
+      font-weight: 300;
+      color: var(--muted);
+      transition: transform .3s cubic-bezier(.22,1,.36,1), background .25s ease, color .25s ease;
+      flex-shrink: 0;
+    }
+    .story-step[open] summary::after {
+      transform: rotate(45deg);
+      background: linear-gradient(135deg, rgba(255,92,173,0.25), rgba(122,92,255,0.25));
+      color: var(--ink);
+    }
+    .step-marker {
+      width: 44px; height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.18), rgba(122,92,255,0.18));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+    .story-step[open] .step-marker,
+    .story-step:hover .step-marker {
+      transform: scale(1.08);
+      box-shadow: 0 0 0 1px rgba(255,92,173,0.35), 0 8px 22px -8px rgba(255,92,173,0.55);
+    }
+    .step-icon { font-size: 20px; line-height: 1; }
+    .step-meta { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .step-year {
+      font-family: var(--font-mono, 'Geist Mono', ui-monospace, monospace);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+    .step-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+      letter-spacing: -0.015em;
+      line-height: 1.25;
+    }
+    .step-body {
+      padding: 0 26px 24px;
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      transition: max-height .35s cubic-bezier(.22,1,.36,1), opacity .25s ease, padding .3s ease;
+    }
+    .story-step[open] .step-body {
+      max-height: 360px;
+      opacity: 1;
+    }
+    .step-body p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--muted);
+      margin: 0;
+      padding: 4px 0 0;
+      border-top: 1px solid var(--line);
+      padding-top: 16px;
+    }
+    .step-body a { color: #ff8fc8; text-decoration: none; font-weight: 500; }
+    .step-body a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Center dot connecting each step to the line */
+    .story-step::before {
+      content: "";
+      position: absolute;
+      top: 38px;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      border: 3px solid #07070d;
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.18), 0 0 18px rgba(255,92,173,0.4);
+      z-index: 2;
+    }
+    .story-step.left::before { right: -38px; }
+    .story-step.right::before { left: -38px; }
+    .story-step-future::before { background: rgba(255,255,255,0.08); box-shadow: 0 0 0 1px rgba(255,255,255,0.2); }
+
+    @media (max-width: 720px) {
+      .story-line::before { left: 18px; }
+      .story-step { width: calc(100% - 0px); align-self: stretch; }
+      .story-step::before { left: -28px; right: auto; top: 32px; }
+      .story-step.right::before { left: -28px; }
+      .story-line { padding-left: 36px; }
+      .story-step summary { padding: 18px 20px; gap: 14px; }
+      .step-marker { width: 38px; height: 38px; }
+      .step-icon { font-size: 17px; }
+      .step-title { font-size: 15px; }
+      .step-body { padding: 0 20px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap-wide nav-inner">
+    <a class="brand" href="/"><div class="logo">🦋</div><span>Butterfly</span></a>
+    <div class="nav-links">
+      <a href="/about" class="active">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/">← Back</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero-about">
+  <div class="aurora"></div>
+  <div class="wrap-wide">
+    <span class="eyebrow">About Butterfly</span>
+    <h1 style="margin-top: 18px;">College should feel like<br /><span class="serif gradient-text">you actually know people.</span></h1>
+    <p class="lede">Butterfly puts students into chats with everyone in their classes — automatically, without asking around for the GroupMe link, without DMing strangers, without joining a fourth Discord server. Just the people you already share a lecture with.</p>
+
+    <div class="stats-band">
+      <div class="stat-cell">
+        <div class="num" data-itunes-rating>4.4</div>
+        <div class="lab">App Store rating</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">10K+</div>
+        <div class="lab">Verified students</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">2</div>
+        <div class="lab">Live campuses (USC + UCLA)</div>
+      </div>
+      <div class="stat-cell">
+        <div class="num">100%</div>
+        <div class="lab">.edu verified accounts</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="section story-section">
+    <div class="wrap-wide">
+      <div class="story-head">
+        <span class="eyebrow"><span class="num">01</span>Our story</span>
+        <h2 style="margin-top: 14px;">Folding table <span class="serif gradient-text">to two campuses.</span></h2>
+        <p class="lede" style="margin-top: 14px; max-width: 580px;">Tap a chapter to open it. The full story behind every campus chat link that ever got lost in a group iMessage.</p>
+      </div>
+
+      <div class="story-line" id="story-line">
+        <details class="story-step left" open>
+          <summary>
+            <span class="step-marker"><span class="step-icon">📋</span></span>
+            <span class="step-meta">
+              <span class="step-year">2024 · SPRING</span>
+              <span class="step-title">The folding table</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>It starts where every campus problem starts — a folding table on move-in day, watching freshmen scramble for the GroupMe link to a class they haven't even attended yet. Screenshots of QR codes. Instagram story reposts. iMessage forwards. By Tuesday, the link is dead.</p>
+          </div>
+        </details>
+
+        <details class="story-step right">
+          <summary>
+            <span class="step-marker"><span class="step-icon">⚡</span></span>
+            <span class="step-meta">
+              <span class="step-year">2024 · SUMMER</span>
+              <span class="step-title">The obvious thing nobody built</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>One app that knows your schedule, knows who's in your section, drops you straight into the conversation. No links to share. No decisions about which platform. No strangers from another country in your "study group." We sketched the first wireframe between orientation sessions.</p>
+          </div>
+        </details>
+
+        <details class="story-step left">
+          <summary>
+            <span class="step-marker"><span class="step-icon">🚀</span></span>
+            <span class="step-meta">
+              <span class="step-year">2024 · FALL</span>
+              <span class="step-title">First version ships at USC</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>v0.1 lands on TestFlight. .edu verification, automatic class-chat join, basic profiles. It crashes constantly. USC undergrads use it anyway.</p>
+          </div>
+        </details>
+
+        <details class="story-step right">
+          <summary>
+            <span class="step-marker"><span class="step-icon">🎓</span></span>
+            <span class="step-meta">
+              <span class="step-year">2025 · SPRING</span>
+              <span class="step-title">USC saturation</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>Crossed majority adoption among USC undergrads. App Store rating settles at 4.4★ and stays there. The pattern proves out — when a campus reaches density, the chats become the default.</p>
+          </div>
+        </details>
+
+        <details class="story-step left">
+          <summary>
+            <span class="step-marker"><span class="step-icon">🐻</span></span>
+            <span class="step-meta">
+              <span class="step-year">2025 · FALL</span>
+              <span class="step-title">UCLA goes live</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>Second campus, same playbook, new student founder. The cross-campus model works: same product, fresh density, owned by a Bruin from day one. 10,000+ verified students across the two campuses.</p>
+          </div>
+        </details>
+
+        <details class="story-step right">
+          <summary>
+            <span class="step-marker"><span class="step-icon">🌎</span></span>
+            <span class="step-meta">
+              <span class="step-year">2026 · NOW</span>
+              <span class="step-title">Campus founders nationwide</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>The campus founder program opens publicly. We launch one campus at a time with a student leader on the ground, fund the first event, and get to dense usage before moving on. <a href="/#apply">Apply to launch your campus →</a></p>
+          </div>
+        </details>
+
+        <details class="story-step left story-step-future">
+          <summary>
+            <span class="step-marker"><span class="step-icon">🦋</span></span>
+            <span class="step-meta">
+              <span class="step-year">NEXT</span>
+              <span class="step-title">Wherever you are</span>
+            </span>
+          </summary>
+          <div class="step-body">
+            <p>Picking the next 5–10 campuses based on student-founder applications. Vanderbilt? NYU? Pitt? Could be yours.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <h2>What we believe</h2>
+      <p class="lede">A short, opinionated list of the things we built Butterfly around.</p>
+      <div class="values">
+        <div class="value">
+          <div class="icon">🎓</div>
+          <h3>Verified, not anonymous</h3>
+          <p>Anonymous campus apps end the same way. Real names, real schools, real accountability. The chat is better when everyone has a profile.</p>
+        </div>
+        <div class="value">
+          <div class="icon">🛡️</div>
+          <h3>Safety by design, not by settings</h3>
+          <p>Block, mute, leave any chat in two taps. Optional fields off by default. Real human moderators. Safety isn't a tab in settings — it's the product.</p>
+        </div>
+        <div class="value">
+          <div class="icon">🏫</div>
+          <h3>Independent of universities</h3>
+          <p>Butterfly is not a registrar tool. We don't share data with schools. Professors and parents can't read your chats. The app belongs to students.</p>
+        </div>
+        <div class="value">
+          <div class="icon">⚡</div>
+          <h3>One campus at a time</h3>
+          <p>Class chats need critical mass to work. We launch with a student founder, fund the first event, and get to dense usage before moving on.</p>
+        </div>
+        <div class="value">
+          <div class="icon">📵</div>
+          <h3>Designed to put your phone down</h3>
+          <p>Butterfly's job is to get you to lecture, to the study room, to coffee with a classmate. The best session is a short one.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <div class="wrap-wide">
+      <span class="eyebrow">What's next</span>
+      <h2 style="margin-top: 18px;">Bring Butterfly to your campus.</h2>
+      <p class="lede" style="margin: 18px auto 0; max-width: 540px;">Every new campus launches with a student founder. We provide the playbook, the swag, the launch budget, and a direct line to the team.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/#apply">Apply to launch your campus →</a>
+        <a class="btn btn-ghost" href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">Download for iOS</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap-wide row">
+    <span>© 2026 Butterfly Social Network, Inc. · A Delaware corporation</span>
+    <div class="links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  fetch('https://itunes.apple.com/lookup?id=6749237409&country=us')
+    .then(r => r.json())
+    .then(d => {
+      const app = d.results && d.results[0];
+      if (!app) return;
+      const r = Number(app.averageUserRating).toFixed(1);
+      document.querySelectorAll('[data-itunes-rating]').forEach(el => el.textContent = r);
+    })
+    .catch(() => {});
+</script>
+
+</body>
+</html>

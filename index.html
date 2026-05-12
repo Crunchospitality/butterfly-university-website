@@ -1,0 +1,2436 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Butterfly — Find your people on campus.</title>
+  <meta name="description" content="Butterfly turns real-world moments into live group chats. Vibe into the place you're at, drop into class chats from your schedule, and meet your people on campus. Verified students only. iOS." />
+  <meta name="theme-color" content="#0b0b12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
+
+  <!-- OG / Twitter -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Butterfly — Find your people on campus." />
+  <meta property="og:description" content="Real-world moments, live group chats. Only people in the same place can join. ClassChats, place-based Vibes, and community chats — for verified students." />
+  <meta property="og:url" content="https://www.butterflyapp.co" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #07070d;
+      --bg-2: #0e0e18;
+      --ink: #f5f3ff;
+      --ink-2: #e0deef;
+      --muted: #8b89a3;
+      --muted-2: #6c6a82;
+      --line: rgba(255,255,255,0.06);
+      --line-2: rgba(255,255,255,0.12);
+      --line-3: rgba(255,255,255,0.18);
+      --accent: #ff5cad;
+      --accent-2: #7a5cff;
+      --accent-3: #5cd1ff;
+      --card: rgba(255,255,255,0.025);
+      --card-hi: rgba(255,255,255,0.05);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --radius-lg: 24px;
+      --shadow-1: 0 1px 0 rgba(255,255,255,0.06) inset, 0 30px 60px -20px rgba(0,0,0,0.7);
+      --shadow-glow: 0 0 0 1px rgba(255,92,173,0.18), 0 30px 80px -20px rgba(122,92,255,0.35);
+      --font-sans: 'Geist', 'Inter', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      --font-mono: 'Geist Mono', 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+      --font-serif: 'Instrument Serif', serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; overflow-x: clip; max-width: 100vw; }
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 1px 1px, rgba(255,255,255,0.025) 1px, transparent 0),
+        radial-gradient(80% 50% at 50% 0%, rgba(122,92,255,0.06), transparent 60%);
+      background-size: 32px 32px, 100% 100%;
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-feature-settings: "ss01", "cv11";
+      letter-spacing: -0.005em;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .mono { font-family: var(--font-mono); letter-spacing: -0.02em; }
+
+    a { color: inherit; text-decoration: none; }
+    img { max-width: 100%; display: block; }
+
+    /* ---------- Layout primitives ---------- */
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    section { position: relative; }
+
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 12px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--card);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+    }
+    .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: #41e08a; box-shadow: 0 0 12px #41e08a; }
+    .eyebrow .num { color: var(--ink); font-weight: 500; opacity: 0.55; }
+    .eyebrow .num::after { content: " · "; color: var(--muted-2); }
+
+    h1, h2, h3 { font-weight: 600; letter-spacing: -0.02em; margin: 0; }
+    h1 { font-size: clamp(44px, 7vw, 92px); line-height: 0.95; letter-spacing: -0.045em; font-weight: 500; }
+    h2 { font-size: clamp(30px, 4.2vw, 56px); line-height: 1.02; letter-spacing: -0.035em; font-weight: 500; }
+    h3 { font-size: 19px; line-height: 1.3; letter-spacing: -0.015em; font-weight: 600; }
+    p  { color: var(--muted); }
+
+    .serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+    .serif.gradient-text { font-weight: 400; }
+
+    /* SVG icons */
+    .icn { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.6; }
+    .icn-sm { width: 14px; height: 14px; stroke-width: 1.75; }
+    .icn-md { width: 22px; height: 22px; }
+    .icn-lg { width: 28px; height: 28px; stroke-width: 1.5; }
+    svg.icn, svg.icn-sm, svg.icn-md, svg.icn-lg { vertical-align: middle; }
+    .icn path, .icn circle, .icn rect, .icn line, .icn polyline { fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; }
+
+    .gradient-text {
+      background: linear-gradient(120deg, #ff8fc8 0%, #b89bff 40%, #7ed7ff 100%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+
+    /* ---------- Buttons ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 500;
+      font-size: 14.5px;
+      letter-spacing: -0.01em;
+      border: 1px solid transparent;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform .15s ease, box-shadow .2s ease, background .2s ease, border-color .2s ease;
+      will-change: transform;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary {
+      color: #07070d;
+      background: linear-gradient(180deg, #ffffff 0%, #ece6ff 100%);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.6) inset,
+        0 1px 0 rgba(255,255,255,0.9) inset,
+        0 12px 30px -12px rgba(255,255,255,0.35),
+        0 0 80px -20px rgba(122,92,255,0.5);
+      font-weight: 600;
+    }
+    .btn-ghost {
+      color: var(--ink);
+      background: var(--card);
+      border-color: var(--line-2);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+    }
+    .btn-ghost:hover { background: var(--card-hi); border-color: var(--line-3); }
+    .btn-nav {
+      padding: 10px 18px;
+      font-size: 13.5px;
+      color: #fff;
+      background: linear-gradient(135deg, #ff5cad 0%, #7a5cff 60%, #5cd1ff 110%);
+      background-size: 180% 180%;
+      background-position: 0% 50%;
+      border-color: transparent;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.12) inset,
+        0 1px 0 rgba(255,255,255,0.25) inset,
+        0 8px 24px -8px rgba(255,92,173,0.55),
+        0 0 40px -8px rgba(122,92,255,0.55);
+      transition: background-position .5s ease, transform .15s ease, box-shadow .25s ease;
+      font-weight: 600;
+    }
+    .btn-nav:hover {
+      background-position: 100% 50%;
+      transform: translateY(-1px);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.18) inset,
+        0 1px 0 rgba(255,255,255,0.3) inset,
+        0 12px 30px -8px rgba(255,92,173,0.7),
+        0 0 60px -10px rgba(122,92,255,0.7);
+    }
+    .btn-nav .icn { color: rgba(255,255,255,0.95); }
+
+    /* ---------- Nav ---------- */
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+      background: rgba(10,10,16,0.6);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-inner {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -0.01em; }
+    .brand .logo {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff 60%, #5cd1ff);
+      display: grid; place-items: center;
+      font-size: 16px;
+      box-shadow: 0 6px 18px -6px rgba(122,92,255,0.7);
+    }
+    .nav-links { display: flex; gap: 28px; font-size: 14px; color: var(--muted); }
+    .nav-links a:hover { color: var(--ink); }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+
+    /* ---------- Hero ---------- */
+    .hero {
+      position: relative;
+      padding: 84px 0 40px;
+      overflow: hidden;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+    @media (max-width: 980px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 56px; }
+    }
+    .hero h1 .accent { font-family: 'Instrument Serif', serif; font-style: italic; font-weight: 400; }
+    .hero p.lede { font-size: clamp(17px, 1.5vw, 20px); color: var(--muted); max-width: 540px; margin-top: 22px; }
+    .hero .cta-row { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+    .hero .meta {
+      display: flex; align-items: center; gap: 18px;
+      margin-top: 28px;
+      color: var(--muted);
+      font-size: 13px;
+      flex-wrap: wrap;
+    }
+    .hero .meta .stars { color: #ffd45c; letter-spacing: 1px; }
+    .hero .meta .sep { width: 4px; height: 4px; border-radius: 50%; background: var(--line-2); }
+
+    /* Hero background video */
+    .hero { overflow: hidden; }
+    .hero-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 0;
+      pointer-events: none;
+    }
+    .hero-bg-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, rgba(7,7,13,0.55) 0%, rgba(7,7,13,0.45) 30%, rgba(7,7,13,0.7) 70%, rgba(7,7,13,0.92) 100%),
+        linear-gradient(90deg, rgba(7,7,13,0.85) 0%, rgba(7,7,13,0.4) 50%, rgba(7,7,13,0.4) 100%),
+        radial-gradient(70% 60% at 30% 30%, rgba(122,92,255,0.18), transparent 60%);
+    }
+    @media (max-width: 980px) {
+      .hero-bg-overlay {
+        background:
+          linear-gradient(180deg, rgba(7,7,13,0.7) 0%, rgba(7,7,13,0.55) 40%, rgba(7,7,13,0.92) 100%),
+          radial-gradient(70% 60% at 30% 30%, rgba(122,92,255,0.18), transparent 60%);
+      }
+    }
+
+    /* Aurora background */
+    .aurora {
+      position: absolute; inset: -10% -10% -20% -10%;
+      pointer-events: none; z-index: 0;
+      filter: blur(80px);
+      opacity: 0.55;
+    }
+    .aurora::before, .aurora::after {
+      content: ""; position: absolute; border-radius: 50%;
+    }
+    .aurora::before {
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, #ff5cad 0%, transparent 60%);
+      top: -180px; left: -120px;
+    }
+    .aurora::after {
+      width: 700px; height: 700px;
+      background: radial-gradient(circle, #5cd1ff 0%, transparent 60%);
+      top: -120px; right: -200px;
+    }
+
+    .hero > .wrap { position: relative; z-index: 1; }
+
+    /* ---------- Phone mockup ---------- */
+    .phone-wrap {
+      position: relative;
+      display: grid; place-items: center;
+      perspective: 1200px;
+    }
+    .phone {
+      position: relative;
+      z-index: 1;
+      width: min(340px, 80vw);
+      aspect-ratio: 9 / 19;
+      border-radius: 44px;
+      background: #0d0d18;
+      border: 2px solid #2a2a3a;
+      box-shadow:
+        0 30px 80px -20px rgba(0,0,0,0.7),
+        0 0 0 6px #1a1a26,
+        0 0 0 8px rgba(255,255,255,0.05),
+        var(--shadow-glow);
+      padding: 14px;
+      transform: rotate(-2deg);
+      transition: transform .6s ease;
+    }
+    .phone:hover { transform: rotate(0deg) translateY(-4px); }
+    .phone .screen {
+      width: 100%; height: 100%;
+      border-radius: 32px;
+      background: linear-gradient(180deg, #15131f 0%, #0d0c14 100%);
+      overflow: hidden;
+      display: flex; flex-direction: column;
+      position: relative;
+    }
+    .phone .notch {
+      position: absolute; top: 8px; left: 50%; transform: translateX(-50%);
+      width: 96px; height: 26px; border-radius: 14px; background: #000; z-index: 3;
+    }
+    .phone .status {
+      display: flex; justify-content: space-between; padding: 12px 22px 6px;
+      font-size: 12px; font-weight: 600; color: #fff;
+    }
+    .phone .chat-header {
+      display: flex; align-items: center; gap: 10px;
+      padding: 18px 18px 14px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .chat-header .avatar {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      display: grid; place-items: center; font-size: 16px; font-weight: 700;
+    }
+    .chat-header .title { font-size: 14px; font-weight: 600; }
+    .chat-header .sub { font-size: 11px; color: var(--muted); }
+    .messages { flex: 1; padding: 14px; display: flex; flex-direction: column; gap: 8px; overflow: hidden; }
+    .msg {
+      max-width: 78%;
+      padding: 9px 13px;
+      border-radius: 16px;
+      font-size: 13px;
+      line-height: 1.35;
+      animation: float-in .6s ease both;
+    }
+    .msg.them { background: rgba(255,255,255,0.06); align-self: flex-start; border-bottom-left-radius: 4px; }
+    .msg.me { background: linear-gradient(135deg, #ff5cad, #7a5cff); align-self: flex-end; border-bottom-right-radius: 4px; color: #fff; }
+    .msg .author { font-size: 10px; color: var(--muted); margin-bottom: 2px; font-weight: 600; letter-spacing: 0.02em; }
+    .msg.me .author { color: rgba(255,255,255,0.85); }
+    @keyframes float-in {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .msg:nth-child(1) { animation-delay: .1s; }
+    .msg:nth-child(2) { animation-delay: .35s; }
+    .msg:nth-child(3) { animation-delay: .65s; }
+    .msg:nth-child(4) { animation-delay: .95s; }
+    .msg:nth-child(5) { animation-delay: 1.2s; }
+
+    .typing { display: inline-flex; gap: 3px; align-items: center; padding: 10px 14px; background: rgba(255,255,255,0.06); border-radius: 16px; align-self: flex-start; border-bottom-left-radius: 4px; }
+    .typing span { width: 6px; height: 6px; border-radius: 50%; background: var(--muted); animation: blink 1.2s infinite; }
+    .typing span:nth-child(2) { animation-delay: .2s; }
+    .typing span:nth-child(3) { animation-delay: .4s; }
+    @keyframes blink { 0%, 60%, 100% { opacity: 0.3; } 30% { opacity: 1; } }
+
+    .input-bar {
+      padding: 12px 14px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex; gap: 8px;
+    }
+    .input-bar .field {
+      flex: 1; height: 36px; border-radius: 18px;
+      background: rgba(255,255,255,0.06);
+      display: flex; align-items: center; padding: 0 14px;
+      font-size: 12px; color: var(--muted);
+    }
+    .input-bar .send {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      display: grid; place-items: center;
+      font-size: 14px;
+    }
+
+    /* Floating chips around phone */
+    .chip {
+      position: absolute;
+      z-index: 3;
+      padding: 9px 14px;
+      background: rgba(14,14,24,0.7);
+      border: 1px solid var(--line-2);
+      -webkit-backdrop-filter: blur(20px) saturate(140%); backdrop-filter: blur(20px) saturate(140%);
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      display: flex; align-items: center; gap: 9px;
+      box-shadow:
+        0 1px 0 rgba(255,255,255,0.08) inset,
+        0 12px 30px -10px rgba(0,0,0,0.6);
+      transition: transform .8s cubic-bezier(0.22, 1, 0.36, 1), opacity .4s ease;
+      will-change: transform;
+    }
+    .chip .icn { color: var(--accent); }
+    .chip-2 .icn { color: var(--accent-2); }
+    .chip-3 .icn { color: #ffb24a; }
+    .chip strong { color: var(--ink); font-weight: 600; }
+    .chip-1 { top: 8%; left: -8%; }
+    .chip-2 { top: 50%; right: -10%; }
+    .chip-3 { bottom: 8%; left: -4%; }
+    @media (max-width: 980px) {
+      .chip-1 { left: 0; }
+      .chip-2 { right: -4%; }
+      .chip-3 { left: 0; }
+    }
+
+    /* ---------- Hero phone slideshow ---------- */
+    .hero-cycle {
+      position: relative;
+      width: min(320px, 80vw);
+      aspect-ratio: 707 / 1465;
+      transform: rotate(-2deg);
+      transition: transform .6s ease;
+      filter: drop-shadow(0 30px 60px rgba(0,0,0,0.6)) drop-shadow(0 0 80px rgba(122,92,255,0.22));
+    }
+    .hero-cycle:hover { transform: rotate(0deg) translateY(-4px); }
+    .hero-shot {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      animation: heroCycle 15s ease-in-out infinite;
+    }
+    .hero-shot-1 { animation-delay: 0s; }
+    .hero-shot-2 { animation-delay: 5s; }
+    .hero-shot-3 { animation-delay: 10s; }
+    @keyframes heroCycle {
+      0%, 31% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
+
+    .chip-cycle {
+      animation: chipCycle 15s ease-in-out infinite;
+    }
+    .chip-cycle-1 { animation-delay: 0s; }
+    .chip-cycle-2 { animation-delay: 5s; }
+    .chip-cycle-3 { animation-delay: 10s; }
+    @keyframes chipCycle {
+      0%, 3% { opacity: 0; }
+      8%, 28% { opacity: 1; }
+      33%, 100% { opacity: 0; }
+    }
+
+    /* ---------- Feature carousel (swipeable) ---------- */
+    .feat-carousel-wrap { position: relative; margin-top: 24px; }
+    .feat-carousel {
+      display: flex;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .feat-carousel::-webkit-scrollbar { display: none; }
+    .feat-slide {
+      flex: 0 0 100%;
+      scroll-snap-align: center;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 64px;
+      align-items: center;
+      padding: 24px 8px;
+    }
+    @media (max-width: 860px) {
+      .feat-slide { grid-template-columns: 1fr; gap: 28px; padding: 16px 8px; text-align: center; }
+    }
+    .feat-phone {
+      display: flex; justify-content: center; align-items: center;
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.55)) drop-shadow(0 0 60px rgba(122,92,255,0.18));
+    }
+    .feat-phone img { height: 560px; width: auto; display: block; }
+    @media (max-width: 980px) { .feat-phone img { height: 480px; } }
+    @media (max-width: 720px) { .feat-phone img { height: 420px; } }
+    .feat-copy h3 {
+      font-size: clamp(26px, 3vw, 36px);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+    .feat-copy p { margin-top: 16px; font-size: 17px; line-height: 1.55; max-width: 480px; }
+    @media (max-width: 860px) { .feat-copy p { margin-left: auto; margin-right: auto; } }
+    .feat-tag {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 7px 14px 7px 8px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--card);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 22px;
+      font-weight: 500;
+    }
+    .feat-tag .feat-tag-icn {
+      width: 26px; height: 26px;
+      display: grid; place-items: center;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(255,92,173,0.22), rgba(122,92,255,0.22));
+      border: 1px solid var(--line-2);
+    }
+    .feat-tag .feat-tag-icn .icn { width: 13px; height: 13px; color: var(--ink); }
+
+    .feat-nav {
+      display: flex; align-items: center; justify-content: center;
+      gap: 24px;
+      margin-top: 20px;
+    }
+    .feat-dots { display: flex; gap: 10px; }
+    .feat-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--line-2); border: 0; padding: 0;
+      cursor: pointer;
+      transition: width .2s ease, background .2s ease;
+    }
+    .feat-dot.active { width: 26px; border-radius: 999px; background: linear-gradient(90deg, #ff5cad, #7a5cff); }
+    .feat-arrow {
+      width: 42px; height: 42px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      color: var(--ink);
+      font-size: 22px; font-weight: 300;
+      cursor: pointer; font-family: inherit;
+      display: grid; place-items: center;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .feat-arrow:hover { background: var(--card-hi); transform: scale(1.06); }
+
+    /* ---------- Screenshot showcase ---------- */
+    .showcase {
+      padding: 96px 0 56px;
+      border-top: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(80% 60% at 50% 0%, rgba(122,92,255,0.12), transparent 60%),
+        radial-gradient(60% 50% at 90% 60%, rgba(255,92,173,0.08), transparent 60%);
+    }
+    .showcase-head { text-align: center; max-width: 720px; margin: 0 auto 48px; padding: 0 24px; }
+    .showcase-head h2 { margin-top: 14px; }
+    .showcase-head p { margin-top: 14px; font-size: 17px; }
+    .showcase-strip {
+      display: flex;
+      gap: 22px;
+      overflow-x: auto;
+      padding: 8px max(24px, calc((100vw - 1200px) / 2)) 36px;
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .showcase-strip::-webkit-scrollbar { display: none; }
+    .shot {
+      flex: 0 0 auto;
+      scroll-snap-align: center;
+      position: relative;
+      transition: transform .35s ease;
+      filter: drop-shadow(0 30px 50px rgba(0,0,0,0.55)) drop-shadow(0 0 60px rgba(122,92,255,0.18));
+    }
+    .shot:hover { transform: translateY(-8px); }
+    .shot img { height: 520px; width: auto; display: block; }
+    @media (max-width: 720px) { .shot img { height: 440px; } }
+    .shot-fallback {
+      position: absolute; inset: 0;
+      display: flex; align-items: flex-end;
+      padding: 22px;
+      color: rgba(255,255,255,0.85);
+      font-weight: 600;
+      font-size: 18px;
+      letter-spacing: -0.01em;
+      line-height: 1.2;
+      background: linear-gradient(180deg, rgba(0,0,0,0) 30%, rgba(0,0,0,0.55) 100%);
+    }
+    .shot-tag {
+      position: absolute; top: 16px; left: 16px;
+      padding: 6px 12px;
+      background: rgba(0,0,0,0.55);
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.85);
+      z-index: 2;
+    }
+    @media (max-width: 720px) {
+      .shot { flex: 0 0 220px; border-radius: 30px; }
+    }
+
+    /* ---------- Trust strip ---------- */
+    .trust {
+      padding: 96px 0;
+      border-top: 1px solid var(--line);
+    }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 56px;
+      align-items: center;
+    }
+    @media (max-width: 860px) { .trust-grid { grid-template-columns: 1fr; gap: 32px; } }
+    .trust-h2 { margin-top: 18px; }
+    .trust-lede { font-size: 17px; line-height: 1.55; max-width: 480px; margin: 18px 0 24px; }
+    .schools { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .school {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 14px;
+      border: 1px solid var(--line-2);
+      border-radius: 999px;
+      background: var(--card);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 500;
+    }
+    .school.school-cta { text-decoration: none; transition: background .15s ease, transform .15s ease; }
+    .school.school-cta:hover { background: var(--card-hi); transform: translateY(-1px); }
+    .school .dot { width: 6px; height: 6px; border-radius: 50%; background: #ff5cad; box-shadow: 0 0 8px #ff5cad; }
+    .trust-map {
+      position: relative;
+      width: 100%;
+    }
+    .us-map {
+      width: 100%;
+      height: auto;
+      display: block;
+      pointer-events: none;
+    }
+    .map-cta {
+      position: absolute;
+      top: 50%; left: 56%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      color: #fff;
+      text-decoration: none;
+      display: inline-flex; align-items: center; gap: 8px;
+      background: linear-gradient(135deg, #ff5cad 0%, #7a5cff 60%, #5cd1ff 110%);
+      background-size: 180% 180%;
+      background-position: 0% 50%;
+      border: 1px solid rgba(255,255,255,0.18);
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,0.12) inset,
+        0 1px 0 rgba(255,255,255,0.25) inset,
+        0 14px 36px -8px rgba(255,92,173,0.55),
+        0 0 60px -10px rgba(122,92,255,0.55);
+      transition: background-position .5s ease, transform .15s ease, box-shadow .25s ease;
+      white-space: nowrap;
+    }
+    .map-cta:hover {
+      background-position: 100% 50%;
+      transform: translate(-50%, calc(-50% - 2px));
+    }
+    .map-cta::before {
+      content: ""; position: absolute;
+      inset: -8px;
+      border-radius: 999px;
+      border: 1px dashed rgba(255,255,255,0.18);
+      opacity: 0.6;
+      animation: mapCtaRing 4s linear infinite;
+      pointer-events: none;
+    }
+    @keyframes mapCtaRing {
+      to { transform: rotate(360deg); }
+    }
+    @media (max-width: 720px) {
+      .map-cta { font-size: 12px; padding: 10px 16px; }
+    }
+
+    /* ---------- Features ---------- */
+    .features { padding: 120px 0; }
+    .section-head { max-width: 720px; margin: 0 0 56px; }
+    .section-head .eyebrow { margin-bottom: 18px; }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 16px;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+      border: 1px solid transparent;
+      background-clip: padding-box;
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      position: relative;
+      overflow: hidden;
+      min-height: 240px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform .25s ease, box-shadow .25s ease;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.06), 0 1px 0 rgba(255,255,255,0.02);
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      padding: 1px; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.18), rgba(255,255,255,0.04) 40%, rgba(255,255,255,0.02));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.1), 0 18px 40px -20px rgba(122,92,255,0.25); }
+    .card .icon {
+      width: 44px; height: 44px; border-radius: 12px;
+      display: grid; place-items: center;
+      font-size: 22px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.15), rgba(122,92,255,0.15));
+      border: 1px solid var(--line-2);
+    }
+    .card h3 { margin-top: 18px; }
+    .card p { margin: 8px 0 0; font-size: 14px; }
+    .card.span-3 { grid-column: span 3; }
+    .card.span-6 { grid-column: span 6; }
+    .card.span-4 { grid-column: span 4; }
+    .card.span-8 { grid-column: span 8; }
+    .card.span-12 { grid-column: span 12; }
+    @media (max-width: 980px) {
+      .card.span-3, .card.span-4 { grid-column: span 6; }
+    }
+    @media (max-width: 860px) {
+      .card.span-3, .card.span-6, .card.span-4, .card.span-8 { grid-column: span 12; }
+    }
+
+    /* hero-card variations */
+    .card.feature-hero {
+      min-height: 320px;
+      background: radial-gradient(120% 100% at 0% 0%, rgba(255,92,173,0.18), transparent 50%), var(--card);
+    }
+    .card .visual {
+      flex: 1;
+      margin-top: 18px;
+      border-radius: 14px;
+      background: rgba(0,0,0,0.25);
+      border: 1px dashed var(--line-2);
+      display: grid; place-items: center;
+      color: var(--muted);
+      font-size: 12px;
+      min-height: 120px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* tiny chat preview inside cards */
+    .mini-chat { display: flex; flex-direction: column; gap: 6px; padding: 16px; align-items: flex-start; width: 100%; }
+    .mini-chat .bubble { font-size: 12px; padding: 7px 11px; border-radius: 12px; background: rgba(255,255,255,0.07); }
+    .mini-chat .bubble.me { align-self: flex-end; background: linear-gradient(135deg, #ff5cad, #7a5cff); color: #fff; }
+
+    /* schedule visual */
+    .schedule { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; padding: 16px; width: 100%; height: 100%; }
+    .schedule .slot { background: rgba(255,255,255,0.05); border-radius: 6px; min-height: 14px; }
+    .schedule .slot.fill-1 { background: linear-gradient(135deg, rgba(255,92,173,0.7), rgba(122,92,255,0.7)); }
+    .schedule .slot.fill-2 { background: linear-gradient(135deg, rgba(122,92,255,0.7), rgba(92,209,255,0.7)); }
+    .schedule .slot.fill-3 { background: linear-gradient(135deg, rgba(92,209,255,0.7), rgba(255,92,173,0.5)); }
+
+    /* avatars row */
+    .avatar-row { display: flex; padding: 16px; align-items: center; }
+    .avatar-row .av {
+      width: 48px; height: 48px; border-radius: 50%;
+      border: 3px solid #15131f;
+      margin-left: -12px;
+      overflow: hidden;
+      display: grid; place-items: center;
+      flex-shrink: 0;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      box-shadow: 0 4px 12px -4px rgba(0,0,0,0.5);
+    }
+    .avatar-row .av:first-child { margin-left: 0; }
+    .avatar-row .av img { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .avatar-row .av.more {
+      background: linear-gradient(135deg, #2a2742, #15131f);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: -0.01em;
+    }
+
+    /* ---------- B-roll reel ---------- */
+    .reel {
+      position: relative;
+      padding: 0;
+      border-top: 1px solid var(--line);
+      overflow: hidden;
+    }
+    .reel-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 21 / 9;
+      min-height: 420px;
+      max-height: 720px;
+      overflow: hidden;
+    }
+    @media (max-width: 720px) {
+      .reel-stage { aspect-ratio: 4 / 5; min-height: 540px; }
+    }
+    .reel-video {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      z-index: 0;
+    }
+    .reel-overlay {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(7,7,13,0.55) 0%, rgba(7,7,13,0.25) 35%, rgba(7,7,13,0.85) 100%),
+        radial-gradient(60% 60% at 30% 80%, rgba(122,92,255,0.25), transparent 60%);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .reel-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: clamp(32px, 6vw, 80px);
+      z-index: 2;
+      max-width: 760px;
+    }
+    .reel-content .eyebrow {
+      align-self: flex-start;
+      background: rgba(7,7,13,0.5);
+    }
+    .reel-content h2 {
+      margin-top: 18px;
+      color: var(--ink);
+      font-size: clamp(32px, 5vw, 64px);
+      letter-spacing: -0.04em;
+      line-height: 0.98;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.4);
+    }
+    .reel-content p {
+      margin-top: 16px;
+      max-width: 520px;
+      font-size: 16px;
+      color: rgba(245,243,255,0.85);
+    }
+    .reel-fallback {
+      position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(60% 60% at 30% 30%, rgba(122,92,255,0.25), transparent 60%),
+        radial-gradient(60% 60% at 70% 70%, rgba(255,92,173,0.18), transparent 60%),
+        linear-gradient(135deg, #0e0e18, #1a1530 60%, #0e0e18);
+    }
+
+    /* ---------- Section tiers (depth banding — neutrals only) ---------- */
+    /* Type and gradients carry the color; sections stay tonal */
+    .features {
+      background:
+        radial-gradient(70% 50% at 50% 0%, rgba(255,255,255,0.04), transparent 60%),
+        linear-gradient(180deg, #14141c 0%, #16161f 50%, #111118 100%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .how {
+      background: linear-gradient(180deg, #0a0a12 0%, #0c0c14 100%);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    .reviews {
+      background:
+        radial-gradient(70% 60% at 50% 50%, rgba(255,255,255,0.035), transparent 60%),
+        linear-gradient(180deg, #15151c 0%, #18181f 50%, #15151c 100%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .safety {
+      background: linear-gradient(180deg, #07070d 0%, #0a0a12 100%);
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    .campuses {
+      background:
+        radial-gradient(70% 50% at 50% 0%, rgba(255,255,255,0.03), transparent 55%),
+        linear-gradient(180deg, #14141c 0%, #11111a 100%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+    }
+    .apply {
+      background:
+        radial-gradient(70% 60% at 50% 0%, rgba(255,255,255,0.04), transparent 55%),
+        linear-gradient(180deg, #14141c 0%, #17171f 50%, #11111a 100%);
+      border-top: 1px solid rgba(255,255,255,0.08);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .faq {
+      background: linear-gradient(180deg, #0a0a12, #08080f);
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+    /* Panel-style inset container — used to "lift" specific sections off the page bg */
+    .panel-section .panel-frame {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 80px clamp(24px, 5vw, 56px);
+      border-radius: clamp(20px, 3vw, 32px);
+      background: linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.015));
+      border: 1px solid var(--line-2);
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06) inset, 0 30px 80px -30px rgba(0,0,0,0.6);
+    }
+    .panel-section .panel-frame::before {
+      content: ""; position: absolute; inset: 0; border-radius: inherit;
+      padding: 1px; pointer-events: none;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04) 30%, rgba(255,255,255,0.02));
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+      -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+    .panel-section.how { padding: 80px 0; border-top: 0; }
+    .panel-section.campuses { padding: 80px 0; border-top: 0; }
+    .panel-section .panel-frame .wrap { max-width: none; padding: 0; }
+
+    /* ---------- How it works ---------- */
+    .how { padding: 120px 0; border-top: 1px solid var(--line); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
+    .step {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      position: relative;
+    }
+    .step .num {
+      width: 36px; height: 36px; border-radius: 50%;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      display: grid; place-items: center;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+
+    /* ---------- Testimonials ---------- */
+    .reviews { padding: 120px 0; border-top: 1px solid var(--line); }
+    .review-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 860px) { .review-grid { grid-template-columns: 1fr; } }
+    .review {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .review .stars { color: #ffd45c; font-size: 14px; letter-spacing: 2px; margin-bottom: 12px; }
+    .review p { color: var(--ink); font-size: 15px; line-height: 1.55; margin: 0 0 16px; }
+    .review .author { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+    .review .author .av { width: 32px; height: 32px; border-radius: 50%; background: linear-gradient(135deg, #ff5cad, #7a5cff); display: grid; place-items: center; font-weight: 700; font-size: 12px; color: #fff; }
+
+    /* ---------- Safety ---------- */
+    .safety { padding: 120px 0; border-top: 1px solid var(--line); }
+    .safety-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    @media (max-width: 860px) { .safety-grid { grid-template-columns: 1fr; } }
+    .checklist { list-style: none; padding: 0; margin: 24px 0 0; display: flex; flex-direction: column; gap: 16px; }
+    .checklist li { display: flex; gap: 14px; align-items: flex-start; }
+    .checklist .check {
+      flex-shrink: 0;
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, #41e08a, #5cd1ff);
+      display: grid; place-items: center;
+      font-size: 11px; font-weight: 700;
+      color: #0a0a10;
+      margin-top: 2px;
+    }
+    .checklist strong { color: var(--ink); display: block; margin-bottom: 2px; }
+    .checklist span { color: var(--muted); font-size: 14px; }
+
+    /* ---------- Waitlist / CTA ---------- */
+    .cta-band {
+      padding: 120px 0;
+      border-top: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-band .aurora { opacity: 0.4; }
+    .cta-band .wrap { position: relative; z-index: 1; }
+    .cta-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius-lg);
+      padding: 56px;
+      text-align: center;
+    }
+    @media (max-width: 720px) { .cta-card { padding: 36px 24px; } }
+    .form {
+      display: flex; gap: 8px; max-width: 460px; margin: 28px auto 0;
+      background: rgba(0,0,0,0.4);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid var(--line-2);
+    }
+    .form input {
+      flex: 1;
+      background: transparent; border: 0; color: var(--ink);
+      padding: 10px 16px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+    }
+    .form input::placeholder { color: var(--muted); }
+    .form button { padding: 10px 18px; }
+
+    /* ---------- FAQ ---------- */
+    .faq { padding: 120px 0; border-top: 1px solid var(--line); }
+    .faq-list { max-width: 820px; margin: 0 auto; }
+    .faq details {
+      border-bottom: 1px solid var(--line);
+      padding: 20px 0;
+    }
+    .faq details summary {
+      cursor: pointer; list-style: none;
+      font-weight: 600; font-size: 17px;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .faq details summary::-webkit-details-marker { display: none; }
+    .faq details summary::after {
+      content: "+"; font-size: 22px; font-weight: 400; color: var(--muted);
+      transition: transform .2s ease;
+    }
+    .faq details[open] summary::after { transform: rotate(45deg); }
+    .faq details p { margin: 12px 0 0; color: var(--muted); }
+
+    /* ---------- Footer ---------- */
+    footer {
+      padding: 64px 0 40px;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .foot-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 32px;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 760px) { .foot-grid { grid-template-columns: 1fr 1fr; } }
+    .foot-col h4 { color: var(--ink); font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; margin: 0 0 16px; font-weight: 600; }
+    .foot-col a { display: block; padding: 6px 0; }
+    .foot-col a:hover { color: var(--ink); }
+    .foot-bottom {
+      display: flex; justify-content: space-between; align-items: center;
+      padding-top: 24px; border-top: 1px solid var(--line);
+      flex-wrap: wrap; gap: 12px;
+      font-size: 12px;
+    }
+
+    /* ---------- Misc ---------- */
+    .pill { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; background: var(--card); border: 1px solid var(--line-2); font-size: 12px; color: var(--muted); }
+
+    /* ---------- Campus IG grid ---------- */
+    .campuses { padding: 120px 0; border-top: 1px solid var(--line); }
+    .ig-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+    }
+    @media (max-width: 860px) { .ig-grid { grid-template-columns: 1fr; } }
+    .ig-card {
+      display: flex; align-items: center; gap: 16px;
+      padding: 20px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      transition: border-color .2s ease, transform .15s ease, background .2s ease;
+    }
+    .ig-card:hover { border-color: var(--line-2); transform: translateY(-2px); background: var(--card-hi); }
+    .ig-av {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, #ff5cad, #7a5cff 60%, #5cd1ff);
+      display: grid; place-items: center;
+      font-weight: 800; font-size: 13px; color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 18px -6px rgba(122,92,255,0.5);
+    }
+    .ig-handle { font-weight: 600; font-size: 15px; color: var(--ink); }
+    .ig-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .ig-go { margin-left: auto; color: var(--muted); font-size: 18px; }
+    .ig-card.more { border-style: dashed; }
+    .ig-card.more .ig-av { background: rgba(255,255,255,0.06); border: 1px dashed var(--line-2); color: var(--muted); }
+    .ig-grid.two { grid-template-columns: repeat(2, 1fr); max-width: 760px; }
+    @media (max-width: 760px) { .ig-grid.two { grid-template-columns: 1fr; } }
+
+    /* Rich IG card with thumbnails */
+    .ig-card-rich {
+      flex-direction: column;
+      align-items: stretch;
+      padding: 0;
+      overflow: hidden;
+    }
+    .ig-card-rich .ig-card-head {
+      display: flex; align-items: center; gap: 14px;
+      padding: 18px 20px;
+    }
+    .ig-card-rich .ig-id { flex: 1; min-width: 0; }
+    .ig-card-rich .ig-thumbs {
+      position: relative;
+      padding: 0;
+      margin: 0 16px;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .ig-card-rich .ig-school-panel {
+      aspect-ratio: 16 / 7;
+      position: relative;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+    }
+    .ig-card-rich .ig-school-panel.usc {
+      background:
+        radial-gradient(120% 80% at 0% 100%, rgba(255,204,0,0.55), transparent 60%),
+        radial-gradient(120% 80% at 100% 0%, rgba(255,80,80,0.4), transparent 60%),
+        linear-gradient(135deg, #990000 0%, #7a0000 50%, #4a0000 100%);
+    }
+    .ig-card-rich .ig-school-panel.ucla {
+      background:
+        radial-gradient(120% 80% at 0% 100%, rgba(255,209,0,0.45), transparent 60%),
+        radial-gradient(120% 80% at 100% 0%, rgba(39,116,174,0.5), transparent 60%),
+        linear-gradient(135deg, #003B5C 0%, #2774AE 60%, #003B5C 100%);
+    }
+    .ig-card-rich .ig-school-panel::after {
+      content: ""; position: absolute; inset: 0;
+      background-image: radial-gradient(circle at 1px 1px, rgba(255,255,255,0.08) 1px, transparent 0);
+      background-size: 18px 18px;
+      mix-blend-mode: overlay;
+      pointer-events: none;
+    }
+    .ig-card-rich .ig-school-mark {
+      font-family: var(--font-mono);
+      font-weight: 600;
+      color: #fff;
+      font-size: clamp(48px, 7vw, 76px);
+      letter-spacing: -0.05em;
+      text-shadow: 0 6px 24px rgba(0,0,0,0.35);
+      position: relative;
+      z-index: 1;
+    }
+    .ig-card-rich .ig-school-logo {
+      width: clamp(80px, 18vw, 140px);
+      height: auto;
+      max-height: 90px;
+      filter: drop-shadow(0 6px 18px rgba(0,0,0,0.4));
+      position: relative;
+      z-index: 1;
+    }
+    .ig-card-rich .ig-school-panel.ucla .ig-school-logo {
+      filter: brightness(0) invert(1) drop-shadow(0 6px 18px rgba(0,0,0,0.5));
+      max-height: 60px;
+    }
+    .ig-card-rich .ig-school-tag {
+      position: absolute;
+      bottom: 12px; left: 14px;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.75);
+      z-index: 1;
+    }
+    .ig-card-rich:hover .ig-school-panel { transform: scale(1.01); }
+    .ig-card-rich .ig-school-panel { transition: transform .35s ease; }
+    .ig-card-rich .ig-card-foot {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 14px 20px;
+      font-size: 13px;
+      color: var(--muted);
+      border-top: 1px solid var(--line);
+      margin-top: 2px;
+    }
+    .ig-card-rich .ig-arrow { color: #ff8fc8; font-weight: 600; transition: transform .15s ease; }
+    .ig-card-rich:hover .ig-arrow { transform: translateX(3px); }
+
+    .campus-cta {
+      margin-top: 32px;
+      padding: 24px 28px;
+      border: 1px dashed var(--line-2);
+      border-radius: var(--radius);
+      display: flex; align-items: center; gap: 24px;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      background: linear-gradient(120deg, rgba(255,92,173,0.08), rgba(122,92,255,0.04));
+    }
+    .campus-cta-title { font-weight: 600; color: var(--ink); font-size: 17px; }
+    .campus-cta-sub { color: var(--muted); font-size: 14px; margin-top: 4px; }
+
+    /* ---------- Apply ---------- */
+    .apply { padding: 120px 0; border-top: 1px solid var(--line); }
+    .apply-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: start; }
+    @media (max-width: 980px) { .apply-grid { grid-template-columns: 1fr; gap: 48px; } }
+
+    .apply-form {
+      display: flex; flex-direction: column; gap: 16px;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-1);
+    }
+    [hidden] { display: none !important; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+    .field-group { display: flex; flex-direction: column; gap: 6px; position: relative; }
+    .field-group > span { font-size: 12px; color: var(--muted); font-weight: 500; letter-spacing: 0.02em; }
+    .field-group em { color: #ff8fc8; font-style: normal; }
+    .field-group input[type="text"],
+    .field-group input[type="email"],
+    .field-group select,
+    .field-group textarea {
+      background: rgba(0,0,0,0.35);
+      border: 1px solid var(--line-2);
+      color: var(--ink);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color .15s ease, background .15s ease, box-shadow .15s ease;
+    }
+    .field-group textarea { resize: vertical; min-height: 90px; }
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: rgba(255,92,173,0.5);
+      background: rgba(0,0,0,0.5);
+      box-shadow: 0 0 0 4px rgba(255,92,173,0.12);
+    }
+    .field-group input:invalid:not(:placeholder-shown),
+    .field-group select:invalid:not(:focus) { border-color: rgba(255,90,90,0.4); }
+    .field-group select { appearance: none; -webkit-appearance: none; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath fill='%23a09db5' d='M6 8.5L1.5 4h9z'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; padding-right: 36px; cursor: pointer; }
+    .field-group select option { background: #15131f; }
+    .counter { position: absolute; bottom: 8px; right: 12px; font-size: 11px; color: var(--muted); pointer-events: none; }
+
+    .field-group.consent { flex-direction: row; align-items: flex-start; gap: 12px; padding: 4px 0; }
+    .field-group.consent input[type="checkbox"] {
+      appearance: none;
+      width: 22px; height: 22px;
+      border: 1.5px solid var(--line-3);
+      border-radius: 6px;
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 0 0 1px rgba(255,255,255,0.04) inset, 0 1px 0 rgba(255,255,255,0.05) inset;
+      cursor: pointer;
+      margin: 0;
+      flex-shrink: 0;
+      margin-top: 2px;
+      position: relative;
+      transition: background .15s ease;
+    }
+    .field-group.consent input[type="checkbox"]:checked {
+      background: linear-gradient(135deg, #ff5cad, #7a5cff);
+      border-color: transparent;
+    }
+    .field-group.consent input[type="checkbox"]:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.12); }
+    .field-group.consent input[type="checkbox"]:checked::after {
+      content: "✓"; position: absolute; inset: 0; display: grid; place-items: center;
+      color: #fff; font-size: 14px; font-weight: 700;
+    }
+    .field-group.consent > span { font-size: 13px; color: var(--ink); flex-direction: row; line-height: 1.5; }
+
+    .btn-block { width: 100%; padding: 16px 22px; font-size: 15px; }
+    .form-foot { color: var(--muted); font-size: 12px; text-align: center; margin: 8px 0 0; }
+
+    .apply-success {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      padding: 48px 32px;
+      text-align: center;
+    }
+    .success-mark {
+      width: 56px; height: 56px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #41e08a, #5cd1ff);
+      display: grid; place-items: center;
+      margin: 0 auto;
+      color: #0a0a10;
+      font-size: 26px;
+      font-weight: 800;
+      box-shadow: 0 12px 30px -10px rgba(65,224,138,0.4);
+    }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .8s ease, transform .8s ease; }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+
+    /* ---------- Live feed carousel ---------- */
+    .live-feed { padding: 96px 0 48px; border-top: 1px solid var(--line); position: relative; }
+    .live-feed-head {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 24px; flex-wrap: wrap; margin-bottom: 32px;
+    }
+    .live-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: #41e08a; box-shadow: 0 0 12px #41e08a;
+      animation: pulse-live 2s ease-in-out infinite;
+      display: inline-block;
+    }
+    @keyframes pulse-live {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(65,224,138,0.6); }
+      50% { box-shadow: 0 0 0 8px rgba(65,224,138,0); }
+    }
+    .feed-tabs {
+      display: flex; gap: 4px; padding: 4px;
+      background: var(--card); border: 1px solid var(--line-2);
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .feed-tab {
+      padding: 8px 18px; border-radius: 999px;
+      font-size: 13px; font-weight: 600;
+      color: var(--muted); cursor: pointer;
+      border: 0; background: transparent; font-family: inherit;
+      transition: background .15s ease, color .15s ease;
+    }
+    .feed-tab:hover { color: var(--ink); }
+    .feed-tab.active {
+      color: #0a0a10;
+      background: linear-gradient(180deg, #fff 0%, #ece6ff 100%);
+    }
+
+    .carousel-wrap { position: relative; }
+    .carousel {
+      display: flex; gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      padding: 4px 4px 24px;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+    .carousel::-webkit-scrollbar { display: none; }
+    .car-arrow {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      z-index: 2;
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(20,18,32,0.85);
+      -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+      border: 1px solid var(--line-2);
+      color: var(--ink);
+      font-size: 24px; font-weight: 300;
+      cursor: pointer; font-family: inherit;
+      display: grid; place-items: center;
+      transition: background .15s ease, transform .15s ease;
+    }
+    .car-arrow:hover { background: rgba(40,30,60,0.95); transform: translateY(-50%) scale(1.06); }
+    .car-prev { left: -20px; }
+    .car-next { right: -20px; }
+    @media (max-width: 720px) { .car-arrow { display: none; } }
+
+    .feed-card {
+      flex: 0 0 320px;
+      scroll-snap-align: start;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px;
+      display: flex; flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease;
+      min-height: 200px;
+    }
+    .feed-card:hover { border-color: var(--line-2); background: var(--card-hi); transform: translateY(-2px); color: inherit; }
+    .feed-card .card-head {
+      display: flex; align-items: center; gap: 8px;
+      margin-bottom: 14px;
+      font-size: 11px; letter-spacing: 0.04em;
+      color: var(--muted); font-weight: 600;
+    }
+    .feed-card .school-pill {
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 700;
+      background: rgba(255,255,255,0.06);
+      border: 1px solid var(--line-2);
+      letter-spacing: 0.02em;
+    }
+    .feed-card .school-pill.usc { background: rgba(255,212,92,0.12); border-color: rgba(255,212,92,0.4); color: #ffd45c; }
+    .feed-card .school-pill.ucla { background: rgba(92,209,255,0.12); border-color: rgba(92,209,255,0.4); color: #5cd1ff; }
+    .feed-card .kind-pill {
+      padding: 3px 9px; border-radius: 999px;
+      font-size: 11px; font-weight: 600;
+      background: rgba(255,255,255,0.05); border: 1px solid var(--line);
+      color: var(--muted);
+    }
+    .feed-card .card-title {
+      color: var(--ink);
+      font-size: 15px; font-weight: 600;
+      line-height: 1.35; letter-spacing: -0.01em;
+      margin: 0 0 12px;
+      display: -webkit-box; -webkit-line-clamp: 4; -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .feed-card .card-foot {
+      margin-top: auto;
+      padding-top: 14px;
+      border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; color: var(--muted);
+    }
+    .feed-card .card-foot .source { color: #ff8fc8; font-weight: 500; }
+    .feed-card .card-foot .stat { display: inline-flex; align-items: center; gap: 4px; }
+
+    .car-loading {
+      display: flex; align-items: center; gap: 14px;
+      padding: 32px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+    .spinner {
+      width: 20px; height: 20px;
+      border: 2px solid var(--line-2);
+      border-top-color: #ff5cad;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .feed-foot {
+      font-size: 12px; color: var(--muted);
+      margin-top: 8px;
+    }
+    .feed-foot a { color: var(--muted); text-decoration: underline; text-underline-offset: 2px; }
+    .feed-foot a:hover { color: var(--ink); }
+
+    .feed-empty {
+      padding: 48px 24px;
+      background: var(--card);
+      border: 1px dashed var(--line-2);
+      border-radius: var(--radius);
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      flex: 1;
+    }
+    /* ---------- Mobile fixes ---------- */
+    @media (max-width: 720px) {
+      .hero { padding: 56px 0 28px; }
+      .hero-grid { gap: 36px; }
+      .phone-wrap { padding: 0 8px; }
+      .chip-1, .chip-2, .chip-3 { left: auto; right: auto; }
+      .chip-1 { top: 4%; left: 0%; }
+      .chip-2 { top: 48%; right: 0%; }
+      .chip-3 { bottom: 4%; left: 0%; }
+      .chip { font-size: 11px; padding: 7px 10px; max-width: 78%; }
+      .hero-cycle { width: min(260px, 65vw); margin: 0 auto; }
+      .hero h1 { font-size: clamp(38px, 11vw, 64px); }
+      .hero p.lede { font-size: 16px; }
+      .hero .meta { font-size: 12px; gap: 10px; }
+
+      .stats-band-section .wrap > div { grid-template-columns: 1fr 1fr !important; }
+      .stats-band-section .wrap > div > div { padding: 28px 18px !important; }
+      .stats-band-section .wrap > div > div:nth-child(2) { border-right: 0 !important; }
+      .stats-band-section .wrap > div > div:nth-child(1),
+      .stats-band-section .wrap > div > div:nth-child(2) { border-bottom: 1px solid var(--line); }
+      .stats-band-section .wrap > div > div div:first-child { font-size: 30px !important; }
+
+      .cta-card { padding: 32px 20px; }
+      .cta-band h2 { font-size: clamp(26px, 7vw, 36px); }
+      .cta-band .cta-row { flex-direction: column; align-items: stretch; gap: 10px; }
+      .cta-band .btn { width: 100%; }
+
+      .trust { padding: 64px 0; }
+      .trust-h2 { font-size: clamp(30px, 8vw, 44px); }
+      .schools { gap: 8px; }
+      .school { font-size: 10.5px; padding: 7px 12px; }
+      .map-cta { font-size: 11px; padding: 9px 14px; }
+
+      .feat-carousel-wrap { margin: 0 -16px; }
+      .feat-slide { padding: 16px; }
+      .feat-phone img { height: 360px; }
+      .feat-copy h3 { font-size: clamp(22px, 6vw, 30px); }
+      .feat-copy p { font-size: 15px; }
+
+      .review-grid, .pillars, .values, .perks, .checklist, .commitments, .ig-grid, .ig-grid.two,
+      .feature-grid { grid-template-columns: 1fr !important; }
+
+      .apply-grid { grid-template-columns: 1fr; gap: 32px; }
+      .apply-form { padding: 22px; }
+      .form-row { grid-template-columns: 1fr; gap: 12px; }
+
+      .feed-tabs { font-size: 11px; }
+      .feed-tab { padding: 7px 14px; font-size: 12px; }
+      .feed-card { flex: 0 0 280px; }
+
+      .nav-inner { height: 56px; }
+      .brand { font-size: 15px; }
+      .brand .logo { width: 26px; height: 26px; }
+      .btn-nav { padding: 8px 14px; font-size: 12px; }
+
+      .foot-grid { grid-template-columns: 1fr 1fr; gap: 24px; }
+      .foot-col h4 { font-size: 11px; }
+
+      .reel-stage { min-height: auto; }
+      .hero-bg-video { object-position: center; }
+
+      h2 { font-size: clamp(28px, 7vw, 44px); }
+      .section-head h2 { letter-spacing: -0.03em; }
+      .section-head p { font-size: 15px; }
+    }
+
+    @media (max-width: 480px) {
+      .wrap { padding: 0 16px; }
+      .hero { padding: 40px 0 24px; }
+      .feat-carousel-wrap { margin: 0 -16px; }
+      .feat-phone img { height: 320px; }
+      .stats-band-section .wrap > div > div div:first-child { font-size: 26px !important; }
+      .meta { gap: 8px; font-size: 11px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="brand" href="#top">
+      <div class="logo">🦋</div>
+      <span>Butterfly</span>
+    </a>
+    <div class="nav-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#campuses">Campuses</a>
+      <a href="#apply">Apply</a>
+      <a href="/about">About</a>
+    </div>
+    <a class="btn btn-nav" href="#download"><svg class="icn icn-sm" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>Download</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <video class="hero-bg-video reel-video" autoplay muted loop playsinline preload="metadata" poster="img/broll/poster.jpg">
+    <source src="img/broll/campus.mp4" type="video/mp4" />
+  </video>
+  <div class="hero-bg-overlay"></div>
+  <div class="aurora"></div>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="eyebrow"><span class="dot"></span> Live at USC + UCLA</span>
+        <h1 style="margin-top: 22px;">
+          Find your<br/>
+          people<br/>
+          <span class="serif gradient-text">on campus.</span>
+        </h1>
+        <p class="lede">
+          Butterfly turns real-world moments into live group chats. Only people who are physically in the same place can join — every conversation is authentic and in the moment. Vibe into a café, drop into a class chat, find your dorm group. The moment is happening.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#download">
+            <span style="font-size:18px;"></span>
+            Download for iOS
+          </a>
+          <a class="btn btn-ghost" href="#how">See how it works →</a>
+        </div>
+        <div class="meta">
+          <span><span class="stars" data-itunes-stars>★★★★½</span> <span data-itunes-rating>4.4</span> on the App Store <span style="opacity:.6;">(<span data-itunes-count>28</span>)</span></span>
+          <span class="sep"></span>
+          <span>10K+ verified students</span>
+          <span class="sep"></span>
+          <span>16+ · Built for college</span>
+        </div>
+      </div>
+
+      <div class="phone-wrap">
+        <div class="chip chip-1 chip-cycle chip-cycle-1">
+          <svg class="icn" viewBox="0 0 24 24"><path d="M12 22s-8-7.5-8-13a8 8 0 1 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg>
+          <span><strong>39 Vibes</strong> · Urth Caffé Melrose</span>
+        </div>
+        <div class="chip chip-2 chip-cycle chip-cycle-2">
+          <svg class="icn" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+          <span><strong>CS 33</strong> · 47 in chat</span>
+        </div>
+        <div class="chip chip-3 chip-cycle chip-cycle-3">
+          <svg class="icn" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
+          <span><strong>Icebreaker:</strong> red flag in a roommate?</span>
+        </div>
+
+        <div class="hero-cycle" aria-label="Butterfly app preview">
+          <img class="hero-shot hero-shot-1" src="img/screenshots/01-vibe-map.png" alt="Vibe map showing nearby places" />
+          <img class="hero-shot hero-shot-2" src="img/screenshots/05-classchat.png" alt="ClassChat for CS 33" />
+          <img class="hero-shot hero-shot-3" src="img/screenshots/04-icebreakers.png" alt="Icebreakers in residential chat" />
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="trust">
+  <div class="wrap">
+    <div class="trust-grid">
+      <div class="trust-copy">
+        <span class="eyebrow"><span class="num">·</span>Built where students are</span>
+        <h2 class="trust-h2">Two campuses live.<br/><span class="serif gradient-text">A country to go.</span></h2>
+        <p class="trust-lede">Butterfly was born at USC and is now live at UCLA. Every campus we launch starts with student founders on the ground.</p>
+        <div class="schools">
+          <span class="school"><span class="dot"></span> Born at USC</span>
+          <span class="school"><span class="dot"></span> Now live at UCLA</span>
+          <a class="school school-cta" href="#apply"><span class="dot" style="background:#7a5cff; box-shadow:0 0 8px #7a5cff;"></span> Your campus next →</a>
+        </div>
+      </div>
+      <div class="trust-map">
+        <img class="us-map" src="img/maps/us.svg" alt="Map of the United States showing Butterfly campuses" loading="lazy" />
+        <a class="map-cta btn-cta" href="#apply">
+          <span>Your campus next</span>
+          <svg class="icn icn-sm" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="num">01</span>Features</span>
+      <h2 style="margin-top:18px;">Three ways to find<br/><span class="serif gradient-text">your people.</span></h2>
+      <p style="margin-top:18px; font-size:17px;">Whether you're in a lecture hall, at a café, a concert, or a game — Butterfly turns the people around you into friends, study partners, or something more.</p>
+    </div>
+
+    <div class="feat-carousel-wrap">
+      <div class="feat-carousel" id="feat-carousel">
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/01-vibe-map.png" alt="Map of nearby places with live vibes" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><path d="M12 22s-8-7.5-8-13a8 8 0 1 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg></span>Vibes</span>
+            <h3>Chat with who's here, right now.</h3>
+            <p>Tap any spot on the map — café, lecture hall, concert, game — and join the live group chat. Only people physically in the same place can join. Place chats expire after 4 hours to keep things fresh.</p>
+          </div>
+        </div>
+
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/03-place-chat.png" alt="Group chat at Urth Caffé Melrose" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>Place chat</span>
+            <h3>See who's here. Strike up a conversation.</h3>
+            <p>Profiles of everyone vibing at the spot, right at the top. Drop a recommendation, ask a question, plan to meet up — every chat is authentic and in the moment.</p>
+          </div>
+        </div>
+
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/04-icebreakers.png" alt="Icebreaker prompts inside Nemirovsky Residential College chat" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>Icebreakers</span>
+            <h3>Conversation prompts in every chat.</h3>
+            <p>Built-in icebreakers based on trending topics — "What's the biggest red flag in a college roommate?" Starting a thread is one tap. The chat stays alive without you having to be the one keeping it alive.</p>
+          </div>
+        </div>
+
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/05-classchat.png" alt="Class chat for CS 33 with study group threads" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>ClassChats</span>
+            <h3>Automatic class chats from your schedule.</h3>
+            <p>Add your courses once and get dropped into a chat for every class — with everyone actually enrolled. Threaded study groups, lecture notes, homework help — all built in.</p>
+          </div>
+        </div>
+
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/06-dm.png" alt="Private direct message with photo sharing" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><polyline points="3 7 12 13 21 7"/></svg></span>DMs</span>
+            <h3>Private talks, real connections.</h3>
+            <p>Hit it off in a place or class chat? Slide into a private 1:1 with photos, voice, and the works. Friends, study partners, or your next best friend — meet them naturally.</p>
+          </div>
+        </div>
+
+        <div class="feat-slide">
+          <div class="feat-phone">
+            <img src="img/screenshots/07-profile.png" alt="User profile with friends, school, and last vibes" loading="lazy" />
+          </div>
+          <div class="feat-copy">
+            <span class="feat-tag"><span class="feat-tag-icn"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>Profiles</span>
+            <h3>Find your people. Boop hello.</h3>
+            <p>Bio, school, friends, and the places you've been recently. Every account is .edu verified — actual classmates, not strangers. Boop someone to say hi or jump straight into a chat.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="feat-nav">
+        <button class="feat-arrow" id="feat-prev" aria-label="Previous feature">‹</button>
+        <div class="feat-dots" id="feat-dots"></div>
+        <button class="feat-arrow" id="feat-next" aria-label="Next feature">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="how" id="how">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="num">02</span>How it works</span>
+      <h2 style="margin-top:18px;">Three steps. Sixty seconds.</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Verify your school</h3>
+        <p style="margin-top:8px;">Sign up with your .edu email. Only verified students get into the chats — that's the whole point.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Add your schedule</h3>
+        <p style="margin-top:8px;">Type your courses or paste your timetable. We'll match you to existing class chats automatically.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Vibe in</h3>
+        <p style="margin-top:8px;">Your ClassChats are waiting. Open the map to see live Vibes near you. Tap a place, jump in. The moment is happening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS BAND -->
+<section class="stats-band-section" style="border-top: 1px solid var(--line); padding: 0;">
+  <div class="wrap" style="padding-top: 0; padding-bottom: 0;">
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); border-left: 1px solid var(--line); border-right: 1px solid var(--line);">
+      <div style="padding: 48px 28px; border-right: 1px solid var(--line);">
+        <div style="font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff); -webkit-background-clip: text; background-clip: text; color: transparent;" data-itunes-rating>4.4</div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 6px;">App Store rating</div>
+      </div>
+      <div style="padding: 48px 28px; border-right: 1px solid var(--line);">
+        <div style="font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff); -webkit-background-clip: text; background-clip: text; color: transparent;">10K+</div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 6px;">Verified students</div>
+      </div>
+      <div style="padding: 48px 28px; border-right: 1px solid var(--line);">
+        <div style="font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff); -webkit-background-clip: text; background-clip: text; color: transparent;">2</div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 6px;">Live campuses</div>
+      </div>
+      <div style="padding: 48px 28px;">
+        <div style="font-size: clamp(28px, 4vw, 48px); font-weight: 800; letter-spacing: -0.03em; background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff); -webkit-background-clip: text; background-clip: text; color: transparent;">100%</div>
+        <div style="color: var(--muted); font-size: 13px; margin-top: 6px;">.edu verified accounts</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="reviews">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="num">03</span>From the App Store</span>
+      <h2 style="margin-top:18px;">What students actually say.</h2>
+    </div>
+    <div class="review-grid" id="review-grid">
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Like a breath of fresh air! The community is positive and supportive, and I've already met some amazing people who share the same interests as me."</p>
+        <div class="author"><div class="av">G</div> glopez818 · App Store review</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"As a shy person, it especially helps me get out of my shell in large crowds!! I've never used any app like this before."</p>
+        <div class="author"><div class="av">H</div> h31113n · App Store review</div>
+      </div>
+      <div class="review">
+        <div class="stars">★★★★★</div>
+        <p>"Met my best friend on this app!"</p>
+        <div class="author"><div class="av">J</div> juliakemp · App Store review</div>
+      </div>
+    </div>
+    <p style="text-align:center; margin-top:24px; font-size:13px; color:var(--muted);">Pulled live from the App Store · <a href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener" style="color:var(--ink); text-decoration: underline; text-underline-offset:3px;">read all reviews →</a></p>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section class="safety" id="safety">
+  <div class="wrap">
+    <div class="safety-grid">
+      <div>
+        <span class="eyebrow"><span class="num">04</span>Built for verified students</span>
+        <h2 style="margin-top:18px;">Safety isn't a settings page.<br/><span class="serif gradient-text">It's the product.</span></h2>
+        <p style="margin-top:18px; font-size:17px;">Every chat is gated to people actually enrolled in that class. No randoms, no scrapers, no fake accounts. We built Butterfly the way a campus chat <em>should</em> have always been built.</p>
+      </div>
+      <ul class="checklist">
+        <li>
+          <div class="check">✓</div>
+          <div><strong>.edu verification, every account</strong><span>If you can't prove you go here, you don't get in.</span></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>One-tap reporting and blocking</strong><span>Flag a message in two taps. Block, mute, or leave any chat anytime.</span></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>Human moderation, not just AI</strong><span>Real people review reports. Repeat offenders are removed across the platform.</span></div>
+        </li>
+        <li>
+          <div class="check">✓</div>
+          <div><strong>You control your visibility</strong><span>Show up to classmates only, or appear in campus search. You decide.</span></div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- IG / CAMPUS GRID -->
+<section class="campuses" id="campuses">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow"><span class="num">05</span>On the ground</span>
+      <h2 style="margin-top:18px;">Find us <span class="serif gradient-text">on Instagram.</span></h2>
+      <p style="margin-top:18px; font-size:17px;">USC and UCLA each have their own account — memes, study spots, parties, the freshman group chat link. Follow yours to plug in.</p>
+    </div>
+
+    <div class="ig-grid two">
+      <a class="ig-card ig-card-rich" href="https://www.instagram.com/butterfly_usc" target="_blank" rel="noopener">
+        <div class="ig-card-head">
+          <div class="ig-av">USC</div>
+          <div class="ig-id">
+            <div class="ig-handle">@butterfly_usc</div>
+            <div class="ig-sub">University of Southern California</div>
+          </div>
+          <div class="ig-go">↗</div>
+        </div>
+        <div class="ig-thumbs">
+          <div class="ig-school-panel usc">
+            <img class="ig-school-logo" src="img/schools/usc.svg" alt="USC Trojans" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="ig-school-mark" style="display:none;">USC</span>
+            <span class="ig-school-tag">Trojans · Cardinal &amp; Gold</span>
+          </div>
+        </div>
+        <div class="ig-card-foot">
+          <span><svg class="icn icn-sm" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;margin-right:6px;"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>View on Instagram</span>
+          <span class="ig-arrow">→</span>
+        </div>
+      </a>
+      <a class="ig-card ig-card-rich" href="https://www.instagram.com/butterfly_losangeles" target="_blank" rel="noopener">
+        <div class="ig-card-head">
+          <div class="ig-av">UCLA</div>
+          <div class="ig-id">
+            <div class="ig-handle">@butterfly_losangeles</div>
+            <div class="ig-sub">University of California, Los Angeles</div>
+          </div>
+          <div class="ig-go">↗</div>
+        </div>
+        <div class="ig-thumbs">
+          <div class="ig-school-panel ucla">
+            <img class="ig-school-logo" src="img/schools/ucla.svg" alt="UCLA Bruins" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
+            <span class="ig-school-mark" style="display:none;">UCLA</span>
+            <span class="ig-school-tag">Bruins · Blue &amp; Gold</span>
+          </div>
+        </div>
+        <div class="ig-card-foot">
+          <span><svg class="icn icn-sm" viewBox="0 0 24 24" style="display:inline-block;vertical-align:middle;margin-right:6px;"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.5" fill="currentColor"/></svg>View on Instagram</span>
+          <span class="ig-arrow">→</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="campus-cta">
+      <div>
+        <div class="campus-cta-title">Want Butterfly at your school?</div>
+        <div class="campus-cta-sub">We launch new campuses through student founders. Apply below — we read every one.</div>
+      </div>
+      <a class="btn btn-primary" href="#apply">Apply to launch your campus →</a>
+    </div>
+  </div>
+</section>
+
+<!-- LIVE CAMPUS FEED CAROUSEL -->
+<section class="live-feed" id="feed">
+  <div class="wrap">
+    <div class="live-feed-head">
+      <div>
+        <span class="eyebrow"><span class="dot live-dot"></span> Live from campus</span>
+        <h2 style="margin-top:14px;">What's happening <span class="serif gradient-text">right now.</span></h2>
+      </div>
+      <div class="feed-tabs" role="tablist">
+        <button class="feed-tab active" data-school="all">All</button>
+        <button class="feed-tab" data-school="USC">USC</button>
+        <button class="feed-tab" data-school="UCLA">UCLA</button>
+      </div>
+    </div>
+
+    <div class="carousel-wrap">
+      <button class="car-arrow car-prev" aria-label="Scroll left">‹</button>
+      <div class="carousel" id="carousel">
+        <div class="car-loading">
+          <div class="spinner"></div>
+          <span>Pulling latest campus posts and games…</span>
+        </div>
+      </div>
+      <button class="car-arrow car-next" aria-label="Scroll right">›</button>
+    </div>
+
+    <p class="feed-foot">Sources: <a href="https://today.usc.edu/" target="_blank" rel="noopener">USC Today</a> · <a href="https://usctrojans.com/" target="_blank" rel="noopener">USC Athletics</a> · <a href="https://uclabruins.com/" target="_blank" rel="noopener">UCLA Athletics</a> · <a href="https://www.reddit.com/r/USC/" target="_blank" rel="noopener">r/USC</a> · <a href="https://www.reddit.com/r/ucla/" target="_blank" rel="noopener">r/ucla</a> · Bing News</p>
+  </div>
+</section>
+
+<!-- CAMPUS APPLICATION -->
+<section class="apply" id="apply">
+  <div class="wrap">
+    <div class="apply-grid">
+      <div class="apply-left">
+        <span class="eyebrow"><span class="num">06</span>Campus founders</span>
+        <h2 style="margin-top:18px;">Be the first<br/><span class="serif gradient-text">on your campus.</span></h2>
+        <p style="margin-top:18px; font-size:17px;">Butterfly grows one campus at a time, with a student founder on the ground. Apply below — if it's a fit, we'll send a swag kit, a launch playbook, and a small budget for your first campus event.</p>
+
+        <ul class="checklist" style="margin-top:32px;">
+          <li><div class="check">✓</div><div><strong>Direct line to the team</strong><span>Slack channel with the founders. Ship requests get prioritized.</span></div></li>
+          <li><div class="check">✓</div><div><strong>Launch budget</strong><span>Funds for a first event — coffee runs, kickbacks, whatever fits your campus.</span></div></li>
+          <li><div class="check">✓</div><div><strong>Swag, decks, IG kit</strong><span>Everything you need to launch in a week, not a semester.</span></div></li>
+          <li><div class="check">✓</div><div><strong>Real business experience</strong><span>Join a fast-growing team alongside seasoned professionals. The kind of resume line you can't get from a textbook.</span></div></li>
+        </ul>
+      </div>
+
+      <div class="apply-right">
+        <form class="apply-form" id="apply-form" novalidate>
+          <div class="form-row">
+            <label class="field-group">
+              <span>First name <em>*</em></span>
+              <input type="text" name="firstName" required autocomplete="given-name" placeholder="Alex" />
+            </label>
+            <label class="field-group">
+              <span>Last name <em>*</em></span>
+              <input type="text" name="lastName" required autocomplete="family-name" placeholder="Rivera" />
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span>.edu email <em>*</em></span>
+            <input type="email" name="email" required autocomplete="email" placeholder="you@school.edu" pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" />
+          </label>
+
+          <div class="form-row">
+            <label class="field-group">
+              <span>University <em>*</em></span>
+              <input type="text" name="school" required placeholder="UCLA, Vanderbilt, Pitt…" />
+            </label>
+            <label class="field-group">
+              <span>Year <em>*</em></span>
+              <select name="year" required>
+                <option value="">Select…</option>
+                <option>Freshman</option>
+                <option>Sophomore</option>
+                <option>Junior</option>
+                <option>Senior</option>
+                <option>Grad</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <label class="field-group">
+              <span>Major <em>*</em></span>
+              <input type="text" name="major" required placeholder="CS, Business, Bio…" />
+            </label>
+            <label class="field-group">
+              <span>Instagram handle</span>
+              <input type="text" name="instagram" placeholder="@yourhandle" autocomplete="off" />
+            </label>
+          </div>
+
+          <label class="field-group">
+            <span>Clubs, Greek life, sports, orgs you're in</span>
+            <input type="text" name="orgs" placeholder="Optional — but it helps. e.g. Sigma Chi, ASB, club soccer" />
+          </label>
+
+          <label class="field-group">
+            <span>Why Butterfly at your school? <em>*</em></span>
+            <textarea name="why" required rows="3" maxlength="400" placeholder="Two or three sentences. The stronger the why, the faster we move."></textarea>
+            <span class="counter"><span data-counter="why">0</span>/400</span>
+          </label>
+
+          <label class="field-group consent">
+            <input type="checkbox" name="consent" required />
+            <span>I'm a current student and I'm okay with Butterfly emailing me about this application. <em>*</em></span>
+          </label>
+
+          <button type="submit" class="btn btn-primary btn-block">Submit application</button>
+          <p class="form-foot">We read every application. You'll hear back within 5 days.</p>
+        </form>
+
+        <div class="apply-success" id="apply-success" hidden>
+          <div class="success-mark">✓</div>
+          <h3 style="margin-top:18px;">Application in.</h3>
+          <p style="margin-top:8px;">We'll be in touch within 5 days at the email you submitted. In the meantime, follow your local IG and download the app to see what students are already building.</p>
+          <div style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+            <a class="btn btn-primary" href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">Download for iOS</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-band" id="download">
+  <div class="aurora"></div>
+  <div class="wrap">
+    <div class="cta-card">
+      <span class="eyebrow">Get the app</span>
+      <h2 style="margin-top:18px;">Vibe in. The moment is happening.</h2>
+      <p style="margin-top:14px; max-width:540px; margin-left:auto; margin-right:auto;">Free on the App Store. Sign up with your .edu, add your classes, drop a pin on your favorite spot.</p>
+
+      <div class="cta-row" style="display:flex; justify-content:center; gap:12px; margin-top:28px; flex-wrap:wrap;">
+        <a class="btn btn-primary" href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">
+          <svg width="18" height="20" viewBox="0 0 384 512" fill="currentColor"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>
+          Download for iOS
+        </a>
+      </div>
+
+      <div style="margin-top:32px; display:flex; justify-content:center; gap:18px; color:var(--muted); font-size:13px; flex-wrap:wrap;">
+        <span><span class="stars" style="color:#ffd45c;" data-itunes-stars>★★★★½</span> <span data-itunes-rating>4.4</span> on the App Store</span>
+        <span style="opacity:0.4;">·</span>
+        <span>10K+ verified students</span>
+        <span style="opacity:0.4;">·</span>
+        <span>Live at USC + UCLA</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="section-head" style="text-align:center; margin-left:auto; margin-right:auto;">
+      <span class="eyebrow"><span class="num">07</span>FAQ</span>
+      <h2 style="margin-top:18px;">Questions, answered.</h2>
+    </div>
+
+    <div class="faq-list">
+      <details>
+        <summary>Is my school on Butterfly?</summary>
+        <p>If your school issues .edu emails, you can sign up. Class chats appear once a few students from your school join — you'll be the first one for any unlaunched class, and we'll seed you with a study buddy from your major to get rolling.</p>
+      </details>
+      <details>
+        <summary>How do you verify I'm actually a student?</summary>
+        <p>Sign up with your .edu address. We send a one-time link to confirm. Accounts without a valid school email never get into class chats.</p>
+      </details>
+      <details>
+        <summary>Is Butterfly an app for dating?</summary>
+        <p>Butterfly is a place to find your people — friends, study partners, or your next best friend. Some students do meet someone special. There's an opt-in status (Single, Taken, etc.) on profiles, but the app is built around real-world places and shared classes, not swiping. If dating's not your thing, leave the status off and the app works the same.</p>
+      </details>
+      <details>
+        <summary>What is a "Vibe" and why do chats expire after 4 hours?</summary>
+        <p>A Vibe is a live group chat tied to a place — a café, dorm lounge, lecture hall, concert. Only people physically there can join. The 4-hour expiration keeps the conversation in the moment: when the room empties, the chat fades. Class and community chats stay around — those are the persistent ones.</p>
+      </details>
+      <details>
+        <summary>Is there an Android app?</summary>
+        <p>iOS only right now. We're focused on getting class chats right at every campus we launch before splitting effort across platforms.</p>
+      </details>
+      <details>
+        <summary>Can professors or my school see my chats?</summary>
+        <p>No. Butterfly is independent of your university — we're not a registrar tool. Schools can't read chats, can't see your account, and can't get your data. Same for parents and recruiters.</p>
+      </details>
+      <details>
+        <summary>What happens to my data when I drop a class?</summary>
+        <p>You leave that chat. Your old messages stay visible to people who saw them at the time, like any group chat. Delete your account and we wipe everything tied to you within 30 days.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-col">
+        <a class="brand" href="#top" style="margin-bottom:14px;">
+          <div class="logo">🦋</div>
+          <span>Butterfly</span>
+        </a>
+        <p style="margin:0; max-width: 320px;">Find your people on campus. Real-world moments, live group chats. Built by students, for students.</p>
+        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
+          <span class="pill"><svg class="icn icn-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> .edu verified</span>
+          <span class="pill"><svg class="icn icn-sm" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/></svg> Built in LA</span>
+        </div>
+      </div>
+      <div class="foot-col">
+        <h4>Product</h4>
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#campuses">Campuses</a>
+        <a href="#feed">Live campus feed</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">Download for iOS</a>
+      </div>
+      <div class="foot-col">
+        <h4>Company</h4>
+        <a href="/about">About</a>
+        <a href="/careers">Careers</a>
+        <a href="#apply">Apply to launch</a>
+        <a href="/press">Press</a>
+        <a href="/help">Help center</a>
+        <a href="/contact">Contact</a>
+        </div>
+      <div class="foot-col">
+        <h4>Trust &amp; legal</h4>
+        <a href="/trust">Trust center</a>
+        <a href="/safety">Safety</a>
+        <a href="/security">Security</a>
+        <a href="/privacy">Privacy</a>
+        <a href="/terms">Terms</a>
+        <a href="/community">Community</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Butterfly Social Network, Inc. · A Delaware corporation · hello@butterflyapp.co</span>
+      <span>v<span data-itunes-version>1.2.0</span> · <span data-itunes-rating>4.4</span>★ on the App Store</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // ---------- scroll reveal ----------
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('section, .card, .step, .review').forEach(el => {
+    el.classList.add('reveal');
+    io.observe(el);
+  });
+
+  // ---------- App Store live data ----------
+  const APP_ID = '6749237409';
+
+  function starString(rating) {
+    const full = Math.floor(rating);
+    const half = (rating - full) >= 0.25 && (rating - full) < 0.75;
+    const ceil = (rating - full) >= 0.75 ? 1 : 0;
+    let s = '★'.repeat(full + ceil);
+    if (half) s += '½';
+    return s;
+  }
+
+  // Lookup: rating, count, version
+  fetch(`https://itunes.apple.com/lookup?id=${APP_ID}&country=us`)
+    .then(r => r.json())
+    .then(d => {
+      const app = d.results && d.results[0];
+      if (!app) return;
+      const rating = Number(app.averageUserRating).toFixed(1);
+      const count = app.userRatingCount;
+      const version = app.version;
+
+      document.querySelectorAll('[data-itunes-rating]').forEach(el => el.textContent = rating);
+      document.querySelectorAll('[data-itunes-count]').forEach(el => el.textContent = count);
+      document.querySelectorAll('[data-itunes-version]').forEach(el => el.textContent = version);
+      document.querySelectorAll('[data-itunes-stars]').forEach(el => el.textContent = starString(Number(rating)));
+    })
+    .catch(() => {/* keep static fallback */});
+
+  // ---------- Application form ----------
+  const applyForm = document.getElementById('apply-form');
+  const applySuccess = document.getElementById('apply-success');
+
+  // character counter
+  document.querySelectorAll('[data-counter]').forEach(c => {
+    const name = c.dataset.counter;
+    const field = applyForm && applyForm.querySelector(`[name="${name}"]`);
+    if (!field) return;
+    field.addEventListener('input', () => { c.textContent = String(field.value.length); });
+  });
+
+  // Endpoint config — wire to Formspree, Tally, or your own backend.
+  // Until configured, the form posts nothing (data is shown to console + saved to localStorage as a backup).
+  const APPLY_ENDPOINT = ''; // e.g. 'https://formspree.io/f/abcd1234'
+
+  if (applyForm) {
+    applyForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!applyForm.reportValidity()) return;
+
+      const submitBtn = applyForm.querySelector('button[type="submit"]');
+      const originalText = submitBtn.textContent;
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Submitting…';
+
+      const data = Object.fromEntries(new FormData(applyForm).entries());
+      data.submittedAt = new Date().toISOString();
+      data.userAgent = navigator.userAgent;
+
+      try {
+        // Save locally as a backup (so submissions aren't lost if endpoint is down)
+        const existing = JSON.parse(localStorage.getItem('butterfly_applications') || '[]');
+        existing.push(data);
+        localStorage.setItem('butterfly_applications', JSON.stringify(existing));
+
+        if (APPLY_ENDPOINT) {
+          const res = await fetch(APPLY_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+            body: JSON.stringify(data),
+          });
+          if (!res.ok) throw new Error('Submission failed: ' + res.status);
+        } else {
+          // Dev fallback: just log
+          console.log('[apply form] (no endpoint configured) submission:', data);
+          await new Promise(r => setTimeout(r, 600));
+        }
+
+        applyForm.hidden = true;
+        applySuccess.hidden = false;
+        applySuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      } catch (err) {
+        console.error(err);
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        alert("Something went wrong submitting. Email campus@butterflyapp.co and we'll grab it from there.");
+      }
+    });
+  }
+
+  // Reviews: live testimonial cards
+  fetch(`https://itunes.apple.com/us/rss/customerreviews/page=1/id=${APP_ID}/sortby=mostrecent/json`)
+    .then(r => r.json())
+    .then(d => {
+      const entries = (d.feed && d.feed.entry) || [];
+      // First entry is metadata; skip it
+      const reviews = entries.slice(1)
+        .filter(e => Number((e['im:rating'] || {}).label) >= 4)
+        .filter(e => ((e.content || {}).label || '').length >= 12) // skip "Yes!" type reviews
+        .slice(0, 3);
+
+      if (reviews.length < 3) return; // keep static fallback if not enough quality reviews
+
+      const grid = document.getElementById('review-grid');
+      if (!grid) return;
+      grid.innerHTML = reviews.map(e => {
+        const author = (e.author && e.author.name && e.author.name.label) || '';
+        const rating = Number((e['im:rating'] || {}).label) || 5;
+        const content = ((e.content && e.content.label) || '').trim();
+        const initial = (author[0] || '?').toUpperCase();
+        const stars = '★'.repeat(rating);
+        return `
+          <div class="review">
+            <div class="stars">${stars}</div>
+            <p>"${content.replace(/"/g, '&quot;')}"</p>
+            <div class="author"><div class="av">${initial}</div> ${author} · App Store review</div>
+          </div>
+        `;
+      }).join('');
+    })
+    .catch(() => {/* keep static fallback */});
+
+  // ---------- Reel autoplay (handles private mode / autoplay-blocked browsers) ----------
+  (function () {
+    const v = document.querySelector('.reel-video');
+    if (!v) return;
+    v.muted = true; v.defaultMuted = true; v.playsInline = true; v.loop = true;
+    function tryPlay() { v.play().catch(() => {}); }
+    // Play immediately if possible
+    tryPlay();
+    // Try again on first user interaction (covers private-mode + Safari)
+    const onceUI = () => { tryPlay(); ['scroll','click','touchstart','keydown','pointerdown'].forEach(e => document.removeEventListener(e, onceUI)); };
+    ['scroll','click','touchstart','keydown','pointerdown'].forEach(e => document.addEventListener(e, onceUI, { passive: true, once: false }));
+    // Play when scrolled into view
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver((entries) => {
+        entries.forEach(e => { if (e.isIntersecting) tryPlay(); });
+      }, { threshold: 0.1 }).observe(v);
+    }
+    // Retry once metadata loads
+    v.addEventListener('loadedmetadata', tryPlay);
+    v.addEventListener('canplay', tryPlay);
+  })();
+
+  // ---------- Hero chip parallax ----------
+  (function () {
+    const wrap = document.querySelector('.phone-wrap');
+    if (!wrap) return;
+    const chips = wrap.querySelectorAll('.chip');
+    if (!chips.length) return;
+    const depths = [12, 18, 14];
+    let raf = null;
+    function onMove(e) {
+      const r = wrap.getBoundingClientRect();
+      const cx = (e.clientX - r.left - r.width / 2) / r.width;
+      const cy = (e.clientY - r.top - r.height / 2) / r.height;
+      if (raf) cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        chips.forEach((c, i) => {
+          const d = depths[i % depths.length];
+          c.style.setProperty('--px', (cx * d).toFixed(1) + 'px');
+          c.style.setProperty('--py', (cy * d).toFixed(1) + 'px');
+          c.style.transform = `translate(var(--px), var(--py))`;
+        });
+      });
+    }
+    function onLeave() {
+      chips.forEach((c) => { c.style.transform = ''; });
+    }
+    window.addEventListener('mousemove', onMove, { passive: true });
+    document.addEventListener('mouseleave', onLeave);
+  })();
+
+  // ---------- Feature carousel (swipeable) ----------
+  (function () {
+    const car = document.getElementById('feat-carousel');
+    const dotsWrap = document.getElementById('feat-dots');
+    const prev = document.getElementById('feat-prev');
+    const next = document.getElementById('feat-next');
+    if (!car || !dotsWrap) return;
+    const slides = [...car.querySelectorAll('.feat-slide')];
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'feat-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Go to feature ' + (i + 1));
+      d.addEventListener('click', () => slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }));
+      dotsWrap.appendChild(d);
+    });
+    const dots = [...dotsWrap.children];
+    function activeIndex() {
+      const carRect = car.getBoundingClientRect();
+      const center = carRect.left + carRect.width / 2;
+      let best = 0, bestD = Infinity;
+      slides.forEach((s, i) => {
+        const r = s.getBoundingClientRect();
+        const d = Math.abs(r.left + r.width / 2 - center);
+        if (d < bestD) { bestD = d; best = i; }
+      });
+      return best;
+    }
+    function update() {
+      const i = activeIndex();
+      dots.forEach((d, j) => d.classList.toggle('active', i === j));
+    }
+    car.addEventListener('scroll', () => { window.requestAnimationFrame(update); }, { passive: true });
+    prev?.addEventListener('click', () => { const i = Math.max(0, activeIndex() - 1); slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
+    next?.addEventListener('click', () => { const i = Math.min(slides.length - 1, activeIndex() + 1); slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
+  })();
+
+  // ---------- Live campus feed carousel ----------
+  const feedState = { school: 'all', items: [], loaded: false };
+
+  function fmtFeedDate(iso) {
+    if (!iso) return '';
+    const d = new Date(iso);
+    const now = new Date();
+    const diffMs = d - now;
+    const diffDaysAbs = Math.abs(Math.round(diffMs / 86400000));
+    if (diffMs < 0) {
+      // past — show "X hr ago" / "X day ago"
+      const hoursAgo = Math.round(-diffMs / 3600000);
+      if (hoursAgo < 1) return 'just now';
+      if (hoursAgo < 24) return hoursAgo + 'h ago';
+      return diffDaysAbs + 'd ago';
+    } else {
+      if (diffDaysAbs === 0) return 'Today, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      if (diffDaysAbs === 1) return 'Tomorrow, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+      if (diffDaysAbs < 7) return d.toLocaleDateString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
+      return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
+    }
+  }
+
+  function escapeHtml(s = '') {
+    return String(s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function renderCarousel() {
+    const car = document.getElementById('carousel');
+    if (!car) return;
+    if (!feedState.loaded) return; // still loading
+
+    let items = feedState.items.slice();
+    if (feedState.school !== 'all') items = items.filter((i) => i.school === feedState.school);
+
+    if (items.length === 0) {
+      car.innerHTML = `<div class="feed-empty">No items right now. Check back soon — sources refresh every 5 minutes.</div>`;
+      return;
+    }
+
+    car.innerHTML = items.map((it) => {
+      const kindLabel = it.kind === 'athletics'
+        ? 'Game'
+        : it.kind === 'news'
+          ? 'News'
+          : (it.category || 'discussion');
+      const dateLabel = fmtFeedDate(it.date);
+      const stat = it.kind === 'discussion'
+        ? `<span class="stat">↑ ${it.score || 0} · 💬 ${it.comments || 0}</span>`
+        : (dateLabel ? `<span class="stat">⏰ ${escapeHtml(dateLabel)}</span>` : '');
+      return `
+        <a class="feed-card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
+          <div class="card-head">
+            <span class="school-pill ${it.school.toLowerCase()}">${it.school}</span>
+            <span class="kind-pill">${kindLabel}</span>
+          </div>
+          <div class="card-title">${escapeHtml(it.title)}</div>
+          <div class="card-foot">
+            <span class="source">${escapeHtml(it.source || '')}</span>
+            ${stat}
+          </div>
+        </a>
+      `;
+    }).join('');
+  }
+
+  fetch('/api/feed')
+    .then((r) => r.json())
+    .then((d) => {
+      feedState.items = (d && d.items) || [];
+      feedState.loaded = true;
+      renderCarousel();
+    })
+    .catch(() => {
+      feedState.loaded = true;
+      const car = document.getElementById('carousel');
+      if (car) car.innerHTML = `<div class="feed-empty">Couldn't reach campus sources right now. Try again in a minute.</div>`;
+    });
+
+  document.querySelectorAll('.feed-tab').forEach((t) => {
+    t.addEventListener('click', () => {
+      document.querySelectorAll('.feed-tab').forEach((x) => x.classList.remove('active'));
+      t.classList.add('active');
+      feedState.school = t.dataset.school;
+      renderCarousel();
+    });
+  });
+
+  document.querySelector('.car-prev')?.addEventListener('click', () => {
+    document.getElementById('carousel').scrollBy({ left: -340, behavior: 'smooth' });
+  });
+  document.querySelector('.car-next')?.addEventListener('click', () => {
+    document.getElementById('carousel').scrollBy({ left: 340, behavior: 'smooth' });
+  });
+</script>
+
+</body>
+</html>

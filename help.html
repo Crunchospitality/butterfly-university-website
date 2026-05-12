@@ -1,0 +1,454 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Help Center — Butterfly</title>
+  <meta name="description" content="Answers to questions about your account, class chats, safety, billing, and how Butterfly works." />
+  <meta name="theme-color" content="#0a0a10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/_legal-shared.css" />
+  <style>
+    .help-search {
+      margin: 32px 0 56px;
+      position: relative;
+    }
+    .help-search input {
+      width: 100%;
+      background: var(--card);
+      border: 1px solid var(--line-2);
+      border-radius: 14px;
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 16px;
+      padding: 18px 20px 18px 52px;
+      outline: none;
+    }
+    .help-search input:focus { border-color: rgba(255,92,173,0.5); box-shadow: 0 0 0 4px rgba(255,92,173,0.12); }
+    .help-search input::placeholder { color: var(--muted); }
+    .help-search .icon { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 18px; }
+
+    .topics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-bottom: 48px; }
+    @media (max-width: 720px) { .topics { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .topics { grid-template-columns: 1fr; } }
+    .topic {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 22px;
+      text-decoration: none;
+      transition: border-color .15s ease, transform .15s ease;
+      display: block;
+    }
+    .topic:hover { border-color: var(--line-2); transform: translateY(-2px); color: inherit; }
+    .topic .ic {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.18), rgba(122,92,255,0.18));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      font-size: 17px;
+      margin-bottom: 14px;
+    }
+    .topic h3 { font-size: 16px; margin: 0 0 6px; color: var(--ink); }
+    .topic p { font-size: 13px; color: var(--muted); margin: 0; }
+    .topic .count {
+      font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--muted); margin-top: 12px; font-weight: 600;
+    }
+
+    .article-section {
+      padding: 32px 0;
+      border-top: 1px solid var(--line);
+    }
+    .article-section h2 {
+      font-size: 22px;
+      margin: 0 0 24px;
+      border-top: 0; padding-top: 0;
+      display: flex; align-items: center; gap: 12px;
+    }
+    .article-section h2 .icon-pill {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.18), rgba(122,92,255,0.18));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      font-size: 16px;
+    }
+    .article-section details {
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
+    .article-section details summary {
+      cursor: pointer; list-style: none;
+      font-weight: 500;
+      font-size: 16px;
+      display: flex; justify-content: space-between; align-items: center;
+      gap: 16px;
+      color: var(--ink);
+    }
+    .article-section details summary::-webkit-details-marker { display: none; }
+    .article-section details summary::after {
+      content: "+";
+      color: var(--muted); font-size: 22px; font-weight: 300;
+      transition: transform .2s ease;
+      flex-shrink: 0;
+    }
+    .article-section details[open] summary::after { transform: rotate(45deg); }
+    .article-section details p, .article-section details ul {
+      color: var(--muted); font-size: 15px;
+      margin: 14px 0 0;
+    }
+    .article-section details ul { padding-left: 22px; }
+    .article-section details li { margin: 4px 0; }
+
+    .contact-card {
+      background: linear-gradient(120deg, rgba(255,92,173,0.06), rgba(122,92,255,0.04));
+      border: 1px solid var(--line-2);
+      border-radius: var(--radius);
+      padding: 32px;
+      margin: 64px 0 0;
+      display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+    }
+    .contact-card h3 { margin: 0 0 8px; font-size: 20px; }
+    .contact-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 12px 20px; border-radius: 999px;
+      font-weight: 600; font-size: 14px;
+      text-decoration: none;
+      color: #0a0a10;
+      background: linear-gradient(180deg, #fff 0%, #ece6ff 100%);
+      transition: transform .15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); color: #0a0a10; }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap-wide nav-inner">
+    <a class="brand" href="/"><div class="logo">🦋</div><span>Butterfly</span></a>
+    <div class="nav-links">
+      <a href="/about">About</a>
+      <a href="/help" class="active">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/">← Back</a>
+    </div>
+  </div>
+</nav>
+
+<header class="legal-hero">
+  <div class="wrap">
+    <span class="eyebrow">Help Center</span>
+    <h1>How can we <span class="serif">help?</span></h1>
+    <p style="max-width: 520px; margin-top: 16px; font-size: 17px;">Answers about Butterfly accounts, class chats, safety controls, and what happens when something goes wrong.</p>
+    <div class="help-search">
+      <span class="icon">🔍</span>
+      <input type="search" id="help-search" placeholder="Search the help center… (e.g. delete account, report user, change school)" />
+    </div>
+  </div>
+</header>
+
+<main class="article">
+  <div class="wrap">
+
+    <div class="topics">
+      <a class="topic" href="#getting-started">
+        <div class="ic">🚀</div>
+        <h3>Getting started</h3>
+        <p>Sign up, verify your school, add classes.</p>
+        <div class="count">5 articles</div>
+      </a>
+      <a class="topic" href="#account">
+        <div class="ic">👤</div>
+        <h3>Account &amp; profile</h3>
+        <p>Edit, change school, delete account.</p>
+        <div class="count">6 articles</div>
+      </a>
+      <a class="topic" href="#chats">
+        <div class="ic">💬</div>
+        <h3>Class chats</h3>
+        <p>How chats work, who's in them, leaving them.</p>
+        <div class="count">7 articles</div>
+      </a>
+      <a class="topic" href="#safety">
+        <div class="ic">🛡️</div>
+        <h3>Safety &amp; reporting</h3>
+        <p>Block, mute, report, appeal a decision.</p>
+        <div class="count">5 articles</div>
+      </a>
+      <a class="topic" href="#privacy">
+        <div class="ic">🔒</div>
+        <h3>Privacy &amp; data</h3>
+        <p>What we see, data export, deletion.</p>
+        <div class="count">4 articles</div>
+      </a>
+      <a class="topic" href="#troubleshooting">
+        <div class="ic">🛠️</div>
+        <h3>Troubleshooting</h3>
+        <p>Notifications, login issues, missing chats.</p>
+        <div class="count">6 articles</div>
+      </a>
+    </div>
+
+    <div class="article-section" id="getting-started">
+      <h2><span class="icon-pill">🚀</span> Getting started</h2>
+
+      <details>
+        <summary>How do I sign up for Butterfly?</summary>
+        <p>Download Butterfly from the App Store, open it, and tap <strong>Sign up</strong>. Enter your .edu email — we'll send a one-time link to verify you're a student. Tap the link from your phone, set up your profile (name, school, year, major), and you're in.</p>
+        <p>The whole flow takes under two minutes.</p>
+      </details>
+
+      <details>
+        <summary>What schools support Butterfly right now?</summary>
+        <p>Butterfly is currently live at <strong>USC</strong> and <strong>UCLA</strong>. If your school isn't supported yet, you can apply to be your campus's founder — we'll launch with you. <a href="/#apply">Apply here →</a></p>
+      </details>
+
+      <details>
+        <summary>Why do you need my .edu email?</summary>
+        <p>Butterfly is for verified college students. We use your .edu email to confirm you actually go to your school — that's what keeps random people, scrapers, and impersonators out of your class chats.</p>
+      </details>
+
+      <details>
+        <summary>What if my school doesn't issue .edu emails?</summary>
+        <p>We're working on supporting non-.edu institutional emails. For now, you'll need a valid .edu address.</p>
+      </details>
+
+      <details>
+        <summary>How do I add my classes?</summary>
+        <p>From the home tab, tap <strong>+ Add class</strong>. You can search by course code (e.g. "CS 320") or paste your full schedule. We'll match you to existing class chats automatically.</p>
+        <p>If a class chat for your section doesn't exist yet, we create one — and you become its first member.</p>
+      </details>
+    </div>
+
+    <div class="article-section" id="account">
+      <h2><span class="icon-pill">👤</span> Account &amp; profile</h2>
+
+      <details>
+        <summary>How do I change my profile photo or bio?</summary>
+        <p>Tap your profile in the bottom-right, then <strong>Edit profile</strong>. Update your photo, bio, year, major, or any optional fields. Changes are visible to classmates immediately.</p>
+      </details>
+
+      <details>
+        <summary>How do I change my school?</summary>
+        <p>Transferring? Tap <strong>Settings → Change school</strong>. You'll need to verify a new .edu email. Your old class chats will be removed from your home, but classmates from your old school can still see your profile and message you (you can block them if you'd like).</p>
+      </details>
+
+      <details>
+        <summary>Can I have multiple accounts?</summary>
+        <p>No — one person, one account. Multiple accounts to evade enforcement, dodge a block, or impersonate someone else are removed. See <a href="/community">Community Guidelines</a>.</p>
+      </details>
+
+      <details>
+        <summary>How do I delete my account?</summary>
+        <p>Tap <strong>Settings → Delete account</strong>. You'll get a confirmation prompt. Once you confirm, your profile, messages, and uploaded content are removed within 30 days. Messages other students have already received persist on their devices, just like any messaging app.</p>
+        <p>If you can't access your account, email <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a> from your verified .edu email and we'll handle it.</p>
+      </details>
+
+      <details>
+        <summary>Can I download a copy of my data?</summary>
+        <p>Yes. Email <a href="mailto:privacy@butterflyapp.co">privacy@butterflyapp.co</a> from your verified email. We'll send you a JSON export within 30 days, including your profile, messages you've authored, and the chats you're in.</p>
+      </details>
+
+      <details>
+        <summary>I forgot which email I used. How do I sign in?</summary>
+        <p>Try each .edu email you have. We'll send a magic link to whichever one is associated with your account. If you've graduated and lost access to your .edu inbox, email <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a> and we can help verify another way.</p>
+      </details>
+    </div>
+
+    <div class="article-section" id="chats">
+      <h2><span class="icon-pill">💬</span> Class chats</h2>
+
+      <details>
+        <summary>How do class chats work?</summary>
+        <p>When you add a class to your profile, we automatically place you in the group chat for everyone else enrolled in that section. You don't need a link, an invite, or a code. Drop the class, and the chat goes with it.</p>
+      </details>
+
+      <details>
+        <summary>Who's in my class chat?</summary>
+        <p>Every verified student who's added that class to their Butterfly profile. They're real classmates, not strangers. Each chat shows the member count and you can browse member profiles.</p>
+      </details>
+
+      <details>
+        <summary>Can I leave a class chat?</summary>
+        <p>Yes. Open the chat, tap the title at the top, then <strong>Leave chat</strong>. You'll stop receiving messages and won't appear in the member list. You can rejoin anytime if you change your mind.</p>
+      </details>
+
+      <details>
+        <summary>Can I mute notifications without leaving?</summary>
+        <p>Open the chat, tap the title, then <strong>Mute</strong>. Choose 8 hours, 1 week, or until you turn it back on. Useful during finals when one chat goes wild.</p>
+      </details>
+
+      <details>
+        <summary>How do I start a study group?</summary>
+        <p>From inside any class chat, tap <strong>+ Plan</strong> → <strong>Study session</strong>. Set a time and place. Members get a one-tap RSVP and a reminder before the session.</p>
+      </details>
+
+      <details>
+        <summary>Can professors join class chats?</summary>
+        <p>No. Butterfly is for students. Anyone who is not a verified student of that section cannot join a class chat. If a professor tries to impersonate a student, we close the account and notify them.</p>
+      </details>
+
+      <details>
+        <summary>What happens to class chats over breaks or after the semester?</summary>
+        <p>Class chats stay active as long as members are in them. After the semester ends, the chat continues until all members leave or 12 months pass with no activity, whichever comes first.</p>
+      </details>
+    </div>
+
+    <div class="article-section" id="safety">
+      <h2><span class="icon-pill">🛡️</span> Safety &amp; reporting</h2>
+
+      <details>
+        <summary>How do I report a message or user?</summary>
+        <p>Long-press any message or open a profile and tap the <strong>⋯</strong> menu → <strong>Report</strong>. Choose a category, add context, submit. A real person reviews every report — usually within hours, faster for safety-related ones.</p>
+        <p>You can report anonymously. We don't tell the reported user who flagged them.</p>
+      </details>
+
+      <details>
+        <summary>How do I block someone?</summary>
+        <p>Open their profile → <strong>Block</strong>. They won't be able to message you, see your profile, or interact with your content. They aren't notified.</p>
+      </details>
+
+      <details>
+        <summary>What's the difference between block, mute, and report?</summary>
+        <ul>
+          <li><strong>Mute</strong> — you stop getting notifications, but the user is still around and you can still see them.</li>
+          <li><strong>Block</strong> — they can't see you or message you. You don't see them either.</li>
+          <li><strong>Report</strong> — you flag them or a specific message for our trust &amp; safety team to review.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>I was banned. Can I appeal?</summary>
+        <p>Yes. Email <a href="mailto:appeals@butterflyapp.co">appeals@butterflyapp.co</a> from the email associated with your account. A different reviewer than the one who issued the action will look at it. Most appeals are resolved within 5 days.</p>
+      </details>
+
+      <details>
+        <summary>Someone is in danger. Who do I contact?</summary>
+        <p><strong>Contact local emergency services first</strong> (911 in the U.S.). Then send what you know to <a href="mailto:trust@butterflyapp.co">trust@butterflyapp.co</a> with subject "URGENT — safety." We work with law enforcement on credible threats.</p>
+      </details>
+    </div>
+
+    <div class="article-section" id="privacy">
+      <h2><span class="icon-pill">🔒</span> Privacy &amp; data</h2>
+
+      <details>
+        <summary>What does Butterfly know about me?</summary>
+        <p>What you put in your profile (name, email, school, classes, optional fields), what you post in chats, and basic device/diagnostic data. We don't track your location, read your contacts, or look at anything outside the app. Full details in our <a href="/privacy">Privacy Policy</a>.</p>
+      </details>
+
+      <details>
+        <summary>Can my school see my chats?</summary>
+        <p>No. Butterfly is independent of universities. We don't share chat content, account data, or analytics with any school. We can't even confirm to a school whether a specific person has an account.</p>
+      </details>
+
+      <details>
+        <summary>Can my parents see my chats?</summary>
+        <p>No. We don't share account contents with anyone but the account holder, except as required by law. If a parent or guardian believes their minor child shouldn't have an account, they can request deletion (see Privacy Policy → <a href="/privacy#minors">Users under 18</a>).</p>
+      </details>
+    </div>
+
+    <div class="article-section" id="troubleshooting">
+      <h2><span class="icon-pill">🛠️</span> Troubleshooting</h2>
+
+      <details>
+        <summary>I'm not getting push notifications</summary>
+        <ul>
+          <li>Open iOS Settings → Notifications → Butterfly. Make sure notifications are allowed.</li>
+          <li>Inside Butterfly, check Settings → Notifications and confirm the chat isn't muted.</li>
+          <li>Force-quit and reopen the app.</li>
+          <li>If it still doesn't work, email <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a> with your iOS version and the app version (Settings → About).</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>My verification email never arrived</summary>
+        <ul>
+          <li>Check spam / junk.</li>
+          <li>Make sure you typed the .edu address correctly.</li>
+          <li>Some schools quarantine emails from new senders. Add <code>noreply@butterflyapp.co</code> to your safe senders list, or check with your IT department.</li>
+          <li>Tap "Resend link" — links expire after 15 minutes.</li>
+        </ul>
+      </details>
+
+      <details>
+        <summary>A class chat I should be in is missing</summary>
+        <p>Check that the class is in your profile (Settings → Classes). If it is and the chat still isn't showing, the section code may be different from what you typed. Try entering the exact format your registrar uses (e.g. <code>CS-320-001</code> vs <code>CS 320</code>).</p>
+        <p>Still missing? Email <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a> with the course code and section.</p>
+      </details>
+
+      <details>
+        <summary>The app is crashing</summary>
+        <p>Make sure you're on the latest version (App Store → Updates). Restart your phone. If it keeps crashing, send a screen recording to <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a>. Crash data is also sent to us automatically (Settings → Diagnostics).</p>
+      </details>
+
+      <details>
+        <summary>I can't sign in / "session expired"</summary>
+        <p>Sessions expire after long periods of inactivity. Sign back in with your .edu email and we'll send a fresh magic link.</p>
+        <p>If you're still stuck, the device may have been remotely signed out — check Settings → Devices on another logged-in device, or contact support.</p>
+      </details>
+
+      <details>
+        <summary>Status: is Butterfly down?</summary>
+        <p>Check our
+        for current incidents and historical uptime.</p>
+      </details>
+    </div>
+
+    <div class="contact-card">
+      <div>
+        <h3>Didn't find what you needed?</h3>
+        <p>Email a real person at <a href="mailto:support@butterflyapp.co">support@butterflyapp.co</a> — we read every message and reply within one business day.</p>
+      </div>
+      <a class="btn" href="mailto:support@butterflyapp.co">Email support</a>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap-wide row">
+    <span>© 2026 Butterfly Social Network, Inc. · A Delaware corporation</span>
+    <div class="links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // simple client-side filter on summary text
+  const search = document.getElementById('help-search');
+  const allDetails = document.querySelectorAll('details');
+  const allSections = document.querySelectorAll('.article-section');
+  if (search) {
+    search.addEventListener('input', (e) => {
+      const q = e.target.value.toLowerCase().trim();
+      if (!q) {
+        allDetails.forEach(d => d.style.display = '');
+        allSections.forEach(s => s.style.display = '');
+        return;
+      }
+      allDetails.forEach(d => {
+        const text = (d.textContent || '').toLowerCase();
+        d.style.display = text.includes(q) ? '' : 'none';
+      });
+      // hide sections whose details are all hidden
+      allSections.forEach(s => {
+        const visible = Array.from(s.querySelectorAll('details')).some(d => d.style.display !== 'none');
+        s.style.display = visible ? '' : 'none';
+      });
+    });
+  }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trust Center — Butterfly</title>
+  <meta name="description" content="Everything Butterfly does to protect students, secure their data, and stay accountable. The single hub for safety, security, privacy, and community standards." />
+  <meta name="theme-color" content="#0a0a10" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext x='50' y='70' font-size='80' text-anchor='middle'%3E%F0%9F%A6%8B%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/_legal-shared.css" />
+  <style>
+    .hero {
+      padding: 96px 0 32px; position: relative; overflow: hidden;
+    }
+    .aurora {
+      position: absolute; inset: -10% -10% -20% -10%;
+      pointer-events: none; z-index: 0;
+      filter: blur(80px); opacity: 0.4;
+    }
+    .aurora::before, .aurora::after { content:""; position:absolute; border-radius:50%; }
+    .aurora::before { width:600px; height:600px; background: radial-gradient(circle, #ff5cad 0%, transparent 60%); top:-180px; left:-120px; }
+    .aurora::after { width:700px; height:700px; background: radial-gradient(circle, #5cd1ff 0%, transparent 60%); top:-120px; right:-200px; }
+    .hero > .wrap-wide { position: relative; z-index: 1; }
+    .hero h1 { font-size: clamp(48px, 7vw, 88px); line-height: 0.98; letter-spacing: -0.035em; max-width: 900px; }
+    .hero .lede { font-size: 19px; max-width: 600px; margin-top: 24px; color: var(--muted); line-height: 1.65; }
+
+    .pillar-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+      margin: 64px 0;
+    }
+    @media (max-width: 720px) { .pillar-grid { grid-template-columns: 1fr; } }
+    .pillar {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color .15s ease, transform .15s ease;
+      display: flex; flex-direction: column;
+    }
+    .pillar:hover { border-color: var(--line-2); transform: translateY(-2px); color: inherit; }
+    .pillar .ic {
+      width: 44px; height: 44px; border-radius: 12px;
+      background: linear-gradient(135deg, rgba(255,92,173,0.18), rgba(122,92,255,0.18));
+      border: 1px solid var(--line-2);
+      display: grid; place-items: center;
+      font-size: 20px;
+      margin-bottom: 18px;
+    }
+    .pillar h3 { font-size: 20px; margin: 0 0 10px; color: var(--ink); }
+    .pillar p { font-size: 14px; color: var(--muted); margin: 0 0 18px; flex: 1; }
+    .pillar .arrow { color: #ff8fc8; font-weight: 600; font-size: 14px; }
+
+    .commitments {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+      margin: 32px 0 0;
+    }
+    @media (max-width: 720px) { .commitments { grid-template-columns: 1fr; } }
+    .commitment {
+      background: rgba(65,224,138,0.05);
+      border: 1px solid rgba(65,224,138,0.2);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      display: grid;
+      grid-template-columns: 28px 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+    .commitment .check {
+      width: 22px; height: 22px; border-radius: 50%;
+      background: linear-gradient(135deg, #41e08a, #5cd1ff);
+      display: grid; place-items: center;
+      color: #0a0a10; font-weight: 700; font-size: 12px;
+      margin-top: 2px;
+    }
+    .commitment strong { color: var(--ink); display: block; margin-bottom: 4px; font-size: 15px; }
+    .commitment span { color: var(--muted); font-size: 13px; }
+
+    .section { padding: 96px 0; border-top: 1px solid var(--line); }
+    .section h2 { font-size: clamp(28px, 3vw, 38px); margin: 0 0 32px; border-top: 0; padding-top: 0; }
+
+    .audience-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px;
+    }
+    @media (max-width: 720px) { .audience-grid { grid-template-columns: 1fr; } }
+    .audience {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+    .audience h3 { margin: 0 0 12px; font-size: 17px; }
+    .audience p { margin: 0 0 14px; font-size: 14px; color: var(--muted); }
+    .audience a { color: #ff8fc8; text-decoration: none; font-weight: 600; font-size: 14px; }
+    .audience a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    .contact-band {
+      padding: 64px 0;
+      border-top: 1px solid var(--line);
+    }
+  </style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="wrap-wide nav-inner">
+    <a class="brand" href="/"><div class="logo">🦋</div><span>Butterfly</span></a>
+    <div class="nav-links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust" class="active">Trust</a>
+      <a href="/">← Back</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="aurora"></div>
+  <div class="wrap-wide">
+    <span class="eyebrow">Trust Center</span>
+    <h1 style="margin-top: 18px;">The promises we make<br /><span class="serif gradient-text">and how we keep them.</span></h1>
+    <p class="lede">Butterfly is built for verified college students, including 16- and 17-year-olds. That comes with real responsibilities. This is the single page where you can see — and audit — what we actually do.</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="section" style="border-top: 0; padding-top: 32px;">
+    <div class="wrap-wide">
+      <h2>The four pillars</h2>
+      <div class="pillar-grid">
+        <a class="pillar" href="/safety">
+          <div class="ic">🛡️</div>
+          <h3>Safety</h3>
+          <p>How we keep students safer than the average social app — verification, moderation, controls, and what we tell parents and university IT.</p>
+          <span class="arrow">Read the safety overview →</span>
+        </a>
+        <a class="pillar" href="/security">
+          <div class="ic">🔐</div>
+          <h3>Security</h3>
+          <p>Encryption, authentication, infrastructure, vulnerability disclosure, and incident response. Written for the security-conscious.</p>
+          <span class="arrow">Read the security overview →</span>
+        </a>
+        <a class="pillar" href="/privacy">
+          <div class="ic">🔒</div>
+          <h3>Privacy</h3>
+          <p>What we collect, what we don't, what we share, what we sell (nothing). With CCPA, GDPR, and minor-protection sections in plain English.</p>
+          <span class="arrow">Read the privacy policy →</span>
+        </a>
+        <a class="pillar" href="/community">
+          <div class="ic">📜</div>
+          <h3>Community</h3>
+          <p>The six rules of being on Butterfly, how to report, what happens when someone breaks them, and how to appeal.</p>
+          <span class="arrow">Read community guidelines →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <h2>The commitments we make in writing</h2>
+      <p style="color: var(--muted); font-size: 16px; max-width: 600px;">These are not aspirational statements. They are promises that appear in our policies and the apps. If we ever break them, we tell users.</p>
+      <div class="commitments">
+        <div class="commitment"><div class="check">✓</div><div><strong>Every account is .edu verified.</strong><span>One-time email magic-link. No exceptions, no shortcuts.</span></div></div>
+        <div class="commitment"><div class="check">✓</div><div><strong>Real humans review reports.</strong><span>Not just AI moderation. Reports involving minors are escalated.</span></div></div>
+        <div class="commitment"><div class="check">✓</div><div><strong>Schools don't see your chats.</strong><span>We have no data-sharing agreements with universities.</span></div></div>
+        <div class="commitment"><div class="check">✓</div><div><strong>Delete your account in one tap.</strong><span>Removed within 30 days. We send you a JSON export on request.</span></div></div>
+        <div class="commitment"><div class="check">✓</div><div><strong>Notice within 72 hours of a breach.</strong><span>If user data is exposed, we tell you and the regulators.</span></div></div>
+        <div class="commitment"><div class="check">✓</div><div><strong>30 days notice on material policy changes.</strong><span>You always have time to delete your account before changes that reduce your rights take effect.</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <h2>Find the right page</h2>
+      <div class="audience-grid">
+        <div class="audience">
+          <h3>I'm a student</h3>
+          <p>Day-to-day questions about your account, chats, blocking, reporting, and what we know about you.</p>
+          <a href="/help">→ Help center</a> &nbsp;·&nbsp; <a href="/community">Community guidelines</a>
+        </div>
+        <div class="audience">
+          <h3>I'm a parent or guardian</h3>
+          <p>What Butterfly is, what we can and can't see, and how to request your child's data be deleted.</p>
+          <a href="/safety">→ Safety overview</a> &nbsp;·&nbsp; <a href="mailto:legal@butterflyapp.co">legal@butterflyapp.co</a>
+        </div>
+        <div class="audience">
+          <h3>I'm a professor</h3>
+          <p>What Butterfly is, why it's not affiliated with your university, and what to do about academic integrity issues.</p>
+          <a href="/safety#for-professors">→ Safety → For professors</a>
+        </div>
+        <div class="audience">
+          <h3>I'm university IT or student affairs</h3>
+          <p>Integration questions (we don't need any), legal process, and security disclosures.</p>
+          <a href="/safety">→ Safety overview</a> &nbsp;·&nbsp; <a href="/security">Security</a>
+        </div>
+        <div class="audience">
+          <h3>I'm a security researcher</h3>
+          <p>Vulnerability disclosure scope, safe harbor, and how to report. 90-day coordinated disclosure window.</p>
+          <a href="/security#vulnerability-disclosure">→ Security → Disclosure</a>
+        </div>
+        <div class="audience">
+          <h3>I'm law enforcement</h3>
+          <p>Legal process for user data, retention practices, and what we require for compliance.</p>
+          <a href="mailto:legal@butterflyapp.co">→ legal@butterflyapp.co</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap-wide">
+      <h2>Compliance &amp; certifications</h2>
+      <ul style="color: var(--muted); font-size: 16px; line-height: 1.85; padding-left: 22px; max-width: 700px;">
+        <li><strong style="color:var(--ink);">CCPA / CPRA:</strong> compliant. <a href="/privacy#california">See privacy → California section</a>.</li>
+        <li><strong style="color:var(--ink);">GDPR / UK GDPR:</strong> compliant for EU and UK users. <a href="/privacy#europe">See privacy → EU/UK section</a>.</li>
+        <li><strong style="color:var(--ink);">COPPA:</strong> we don't knowingly collect data from anyone under 13.</li>
+        <li><strong style="color:var(--ink);">FERPA:</strong> Butterfly is independent of universities; we do not receive FERPA-covered education records.</li>
+        <li><strong style="color:var(--ink);">SOC 2:</strong> targeting Type I in the next 12 months. Not currently audited.</li>
+        <li><strong style="color:var(--ink);">App Store privacy nutrition label:</strong> reflects our actual data practices.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="contact-band">
+    <div class="wrap-wide">
+      <h2 style="margin: 0;">One contact for every category</h2>
+      <p style="color: var(--muted); margin-top: 12px; max-width: 600px;">All inboxes are monitored by a real person. We respond within the timelines listed below.</p>
+      <ul style="margin-top: 32px; padding: 0; list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 14px; max-width: 720px;">
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">Trust &amp; safety</strong><a href="mailto:trust@butterflyapp.co" style="color: var(--muted);">trust@butterflyapp.co</a></li>
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">Privacy</strong><a href="mailto:legal@butterflyapp.co" style="color: var(--muted);">legal@butterflyapp.co</a></li>
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">Security</strong><a href="mailto:security@butterflyapp.co" style="color: var(--muted);">security@butterflyapp.co</a></li>
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">Legal</strong><a href="mailto:legal@butterflyapp.co" style="color: var(--muted);">legal@butterflyapp.co</a></li>
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">Appeals</strong><a href="mailto:trust@butterflyapp.co" style="color: var(--muted);">trust@butterflyapp.co</a></li>
+        <li style="display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px;"><strong style="color: var(--ink);">DMCA</strong><a href="mailto:legal@butterflyapp.co" style="color: var(--muted);">legal@butterflyapp.co</a></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap-wide row">
+    <span>© 2026 Butterfly Social Network, Inc. · A Delaware corporation</span>
+    <div class="links">
+      <a href="/about">About</a>
+      <a href="/help">Help</a>
+      <a href="/careers">Careers</a>
+      <a href="/press">Press</a>
+      <a href="/trust">Trust</a>
+      <a href="/contact">Contact</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
