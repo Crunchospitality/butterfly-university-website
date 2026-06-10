@@ -940,7 +940,8 @@
     .peek-track {
       display: flex;
       width: 100%; height: 100%;
-      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      /* shared spring curve — used by every motion in this section so they read as one gesture */
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
     }
     .peek-slide {
       flex: 0 0 100%;
@@ -995,36 +996,110 @@
       border-radius: 999px;
     }
 
-    /* Step legend (tap to jump) */
-    .peek-legend { display: flex; flex-direction: column; gap: 14px; max-width: 520px; width: 100%; }
-    .peek-legend-step {
-      display: grid; grid-template-columns: 44px 1fr auto; gap: 14px; align-items: center;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      background: var(--card);
-      text-align: left;
-      color: inherit;
-      cursor: pointer;
-      font-family: inherit;
-      transition: border-color 0.25s ease, background 0.25s ease, transform 0.25s ease;
+    /* Animated copy panel — Features-style, staggered cascade */
+    .peek-copy {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      min-height: 380px;
     }
-    .peek-legend-step:hover { border-color: rgba(255,255,255,0.18); }
-    .peek-legend-step.active {
-      border-color: rgba(122,92,255,0.6);
-      background: linear-gradient(180deg, rgba(122,92,255,0.12), rgba(122,92,255,0.04));
-      transform: translateX(2px);
+    .peek-copy-card {
+      position: absolute; inset: 0;
+      opacity: 0;
+      pointer-events: none;
+      display: flex; flex-direction: column; justify-content: center;
+      gap: 16px;
+      /* fast exit so old copy is gone by the time slide starts moving in earnest */
+      transition: opacity 0.18s ease-out;
     }
-    .peek-legend-step .num {
-      width: 44px; height: 44px; border-radius: 50%;
-      background: linear-gradient(135deg, #5cd1ff, #7a5cff);
-      display: grid; place-items: center;
-      font-weight: 700; font-size: 16px; color: #fff;
+    .peek-copy-card.active {
+      opacity: 1;
+      pointer-events: auto;
     }
-    .peek-legend-step .body h4 { margin: 0; font-size: 16px; font-weight: 700; }
-    .peek-legend-step .body p { margin: 4px 0 0; font-size: 13px; color: var(--muted); }
-    .peek-legend-step .timer { font-size: 11px; color: var(--muted); font-weight: 600; text-align: center; }
-    .peek-legend-step .timer .t { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-2); color: var(--ink); font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+    /* Each child starts hidden + offset; cascade revealed when card becomes active.
+       Everything below uses the SAME spring curve as the slide (0.8s) and the cascade
+       END times are pinned to land just before slide settles — so image arrival and
+       copy reveal complete as one continuous gesture, not two separate events. */
+    .peek-copy-card > * {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    .peek-copy-card.active > * {
+      animation: peekRise 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    /* timeline (slide runs 0 → 800ms):
+         tag    0.10s start, ends 0.65s
+         num    0.18s start, ends 0.73s
+         h3     0.26s start, ends 0.76s
+         p      0.34s start, ends 0.84s   ← lands ~40ms after slide settles */
+    .peek-copy-card.active .peek-tag { animation-delay: 0.10s; }
+    .peek-copy-card.active .peek-num {
+      animation: peekNumIn 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+      transform-origin: left bottom;
+    }
+    .peek-copy-card.active h3 {
+      animation: peekSlideIn 0.50s cubic-bezier(0.16, 1, 0.3, 1) 0.26s forwards;
+    }
+    .peek-copy-card.active p { animation-delay: 0.34s; animation-duration: 0.50s; }
+
+    @keyframes peekRise {
+      0%   { opacity: 0; transform: translateY(14px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes peekSlideIn {
+      0%   { opacity: 0; transform: translateX(-22px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+    @keyframes peekNumIn {
+      0%   { opacity: 0; transform: scale(0.88) translateY(8px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .peek-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, rgba(122,92,255,0.18), rgba(122,92,255,0.06));
+      border: 1px solid rgba(122,92,255,0.4);
+      font-size: 12px; font-weight: 600;
+      color: var(--ink);
+      align-self: flex-start;
+      letter-spacing: 0.02em;
+    }
+    .peek-tag-icn { font-size: 14px; }
+    .peek-num {
+      font-family: var(--serif, ui-serif, Georgia, serif);
+      font-style: italic;
+      font-weight: 700;
+      font-size: clamp(56px, 7vw, 96px);
+      line-height: 0.9;
+      letter-spacing: -0.04em;
+      background: linear-gradient(120deg, #ff8fc8, #b89bff 50%, #7ed7ff);
+      -webkit-background-clip: text; background-clip: text;
+      color: transparent;
+      margin: -4px 0 -6px;
+      transform-origin: left center;
+    }
+    .peek-copy-card h3 {
+      margin: 0;
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.05;
+    }
+    .peek-copy-card p {
+      margin: 0;
+      font-size: 17px;
+      line-height: 1.55;
+      color: var(--muted);
+      max-width: 480px;
+    }
+    @media (max-width: 980px) {
+      .peek-copy { min-height: 300px; text-align: center; }
+      .peek-copy-card { align-items: center; gap: 12px; }
+      .peek-copy-card p { text-align: center; }
+      .peek-num { transform-origin: center; }
+    }
     .step {
       background: var(--card);
       border: 1px solid var(--line);
@@ -1670,22 +1745,22 @@
 
       <div class="phone-wrap">
         <div class="chip chip-1 chip-cycle chip-cycle-1">
-          <svg class="icn" viewBox="0 0 24 24"><path d="M12 22s-8-7.5-8-13a8 8 0 1 1 16 0c0 5.5-8 13-8 13z"/><circle cx="12" cy="9" r="3"/></svg>
-          <span><strong>39 Vibes</strong> · Urth Caffé Melrose</span>
+          <span class="icn" aria-hidden="true" style="display:grid;place-items:center;font-size:14px;">👀</span>
+          <span><strong>Someone peeked</strong> at you</span>
         </div>
         <div class="chip chip-2 chip-cycle chip-cycle-2">
-          <svg class="icn" viewBox="0 0 24 24"><path d="M22 10v6"/><path d="M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-          <span><strong>CS 33</strong> · 47 in chat</span>
+          <span class="icn" aria-hidden="true" style="display:grid;place-items:center;font-size:14px;">👋</span>
+          <span><strong>Your turn</strong> · say hi in 15s</span>
         </div>
         <div class="chip chip-3 chip-cycle chip-cycle-3">
-          <svg class="icn" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg>
-          <span><strong>Icebreaker:</strong> red flag in a roommate?</span>
+          <span class="icn" aria-hidden="true" style="display:grid;place-items:center;font-size:14px;">💬</span>
+          <span><strong>Jayme replied</strong> to your hi</span>
         </div>
 
         <div class="hero-cycle" aria-label="Butterfly app preview">
-          <img class="hero-shot hero-shot-1" src="img/screenshots/01-vibe-map.png" alt="Vibe map showing nearby places" />
-          <img class="hero-shot hero-shot-2" src="img/screenshots/05-classchat.png" alt="ClassChat for CS 33" />
-          <img class="hero-shot hero-shot-3" src="img/screenshots/04-icebreakers.png" alt="Icebreakers in residential chat" />
+          <img class="hero-shot hero-shot-1" src="img/screenshots/peek-loop-1-peek.png"  alt="Peek at a profile" />
+          <img class="hero-shot hero-shot-2" src="img/screenshots/peek-loop-2-guess.png" alt="Guess who peeked at you" />
+          <img class="hero-shot hero-shot-3" src="img/screenshots/peek-loop-3-sayhi.png" alt="Say hi to your match" />
         </div>
       </div>
     </div>
@@ -1756,40 +1831,32 @@
         </div>
       </div>
 
-      <!-- Legend (tap to jump) -->
-      <div class="peek-legend">
-        <button type="button" class="peek-legend-step active" data-index="0">
-          <div class="num">1</div>
-          <div class="body">
-            <h4>Peek</h4>
-            <p>Open someone's profile — their photo, school, classes, relationship status.</p>
-          </div>
-          <div class="timer"></div>
-        </button>
-        <button type="button" class="peek-legend-step" data-index="1">
-          <div class="num">2</div>
-          <div class="body">
-            <h4>Guess who</h4>
-            <p>Three faces, ten seconds. Pick the classmate who peeked at you.</p>
-          </div>
-          <div class="timer"><div class="t">10</div>sec</div>
-        </button>
-        <button type="button" class="peek-legend-step" data-index="2">
-          <div class="num">3</div>
-          <div class="body">
-            <h4>Say hi</h4>
-            <p>The app picks who goes first. 15 seconds to drop the opener — no overthinking it.</p>
-          </div>
-          <div class="timer"><div class="t">15</div>sec</div>
-        </button>
-        <button type="button" class="peek-legend-step" data-index="3">
-          <div class="num">4</div>
-          <div class="body">
-            <h4>Reply</h4>
-            <p>Reply within 15 seconds or the profile vanishes. The moment is now or never.</p>
-          </div>
-          <div class="timer"><div class="t">15</div>sec</div>
-        </button>
+      <!-- Animated copy panel (changes with the active slide) -->
+      <div class="peek-copy" id="peek-copy">
+        <div class="peek-copy-card active" data-index="0">
+          <span class="peek-tag"><span class="peek-tag-icn">👀</span>Step 1 of 4</span>
+          <div class="peek-num">01</div>
+          <h3>Peek.</h3>
+          <p>Open someone's profile. Their photo, school, classes, relationship status. You're looking. They don't know it yet.</p>
+        </div>
+        <div class="peek-copy-card" data-index="1">
+          <span class="peek-tag"><span class="peek-tag-icn">🎯</span>Step 2 of 4 · 10 sec</span>
+          <div class="peek-num">02</div>
+          <h3>Guess who.</h3>
+          <p>Someone peeked back at you. Three faces, ten seconds. Pick the classmate who's curious. No pressure, just play.</p>
+        </div>
+        <div class="peek-copy-card" data-index="2">
+          <span class="peek-tag"><span class="peek-tag-icn">👋</span>Step 3 of 4 · 15 sec</span>
+          <div class="peek-num">03</div>
+          <h3>Say hi.</h3>
+          <p>The app picks who goes first. Fifteen seconds to drop an opener. No overthinking it. The moment is now.</p>
+        </div>
+        <div class="peek-copy-card" data-index="3">
+          <span class="peek-tag"><span class="peek-tag-icn">💬</span>Step 4 of 4 · 15 sec</span>
+          <div class="peek-num">04</div>
+          <h3>Reply.</h3>
+          <p>Reply within fifteen seconds or the profile vanishes. The moment is now or never. The conversation starts here.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -1800,23 +1867,23 @@
   <div class="wrap">
     <div class="section-head">
       <span class="eyebrow"><span class="num">02</span>How it works</span>
-      <h2 style="margin-top:18px;">Three steps. Sixty seconds.</h2>
+      <h2 style="margin-top:18px;">Get In. <span class="serif gradient-text">Find your people.</span></h2>
     </div>
     <div class="steps">
       <div class="step">
         <div class="num">1</div>
         <h3>Verify your school</h3>
-        <p style="margin-top:8px;">Sign up with your .edu email. Only verified students get into the chats — that's the whole point.</p>
+        <p style="margin-top:8px;">Sign up with your .edu email. Only verified students get into the chats. That's the whole point.</p>
       </div>
       <div class="step">
         <div class="num">2</div>
-        <h3>Add your schedule</h3>
-        <p style="margin-top:8px;">Type your courses or paste your timetable. We'll match you to existing class chats automatically.</p>
+        <h3>Create your profile</h3>
+        <p style="margin-top:8px;">Add your photo, year, and relationship status. The people peeking at you should see the real you.</p>
       </div>
       <div class="step">
         <div class="num">3</div>
-        <h3>Vibe in</h3>
-        <p style="margin-top:8px;">Your ClassChats are waiting. Open the map to see live Vibes near you. Tap a place, jump in. The moment is happening.</p>
+        <h3>Add your schedule</h3>
+        <p style="margin-top:8px;">Type your courses or paste your timetable. We'll drop you into a chat for every class automatically.</p>
       </div>
     </div>
   </div>
@@ -1911,7 +1978,7 @@
     <div class="section-head">
       <span class="eyebrow"><span class="num">05</span>On the ground</span>
       <h2 style="margin-top:18px;">Find us <span class="serif gradient-text">on Instagram.</span></h2>
-      <p style="margin-top:18px; font-size:17px;">USC and UCLA each have their own account — memes, study spots, parties, the freshman group chat link. Follow yours to plug in.</p>
+      <p style="margin-top:18px; font-size:17px;">USC and UCLA each have their own account — memes, study spots, parties. Follow yours to plug in.</p>
     </div>
 
     <div class="ig-grid two">
@@ -1928,7 +1995,7 @@
           <div class="ig-school-panel usc">
             <img class="ig-school-logo" src="img/schools/usc.svg" alt="USC Trojans" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
             <span class="ig-school-mark" style="display:none;">USC</span>
-            <span class="ig-school-tag">Trojans · Cardinal &amp; Gold</span>
+            <span class="ig-school-tag">Trojans</span>
           </div>
         </div>
         <div class="ig-card-foot">
@@ -1949,7 +2016,7 @@
           <div class="ig-school-panel ucla">
             <img class="ig-school-logo" src="img/schools/ucla.svg" alt="UCLA Bruins" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.style.display='block';" />
             <span class="ig-school-mark" style="display:none;">UCLA</span>
-            <span class="ig-school-tag">Bruins · Blue &amp; Gold</span>
+            <span class="ig-school-tag">Bruins</span>
           </div>
         </div>
         <div class="ig-card-foot">
@@ -1969,140 +2036,13 @@
   </div>
 </section>
 
-<!-- LIVE CAMPUS FEED CAROUSEL -->
-<section class="live-feed" id="feed">
-  <div class="wrap">
-    <div class="live-feed-head">
-      <div>
-        <span class="eyebrow"><span class="dot live-dot"></span> Live from campus</span>
-        <h2 style="margin-top:14px;">What's happening <span class="serif gradient-text">right now.</span></h2>
-      </div>
-      <div class="feed-tabs" role="tablist">
-        <button class="feed-tab active" data-school="all">All</button>
-        <button class="feed-tab" data-school="USC">USC</button>
-        <button class="feed-tab" data-school="UCLA">UCLA</button>
-      </div>
-    </div>
-
-    <div class="carousel-wrap">
-      <button class="car-arrow car-prev" aria-label="Scroll left">‹</button>
-      <div class="carousel" id="carousel">
-        <div class="car-loading">
-          <div class="spinner"></div>
-          <span>Pulling latest campus posts and games…</span>
-        </div>
-      </div>
-      <button class="car-arrow car-next" aria-label="Scroll right">›</button>
-    </div>
-
-    <p class="feed-foot">Sources: <a href="https://today.usc.edu/" target="_blank" rel="noopener">USC Today</a> · <a href="https://usctrojans.com/" target="_blank" rel="noopener">USC Athletics</a> · <a href="https://uclabruins.com/" target="_blank" rel="noopener">UCLA Athletics</a> · <a href="https://www.reddit.com/r/USC/" target="_blank" rel="noopener">r/USC</a> · <a href="https://www.reddit.com/r/ucla/" target="_blank" rel="noopener">r/ucla</a> · Bing News</p>
-  </div>
-</section>
-
-<!-- CAMPUS APPLICATION -->
-<section class="apply" id="apply">
-  <div class="wrap">
-    <div class="apply-grid">
-      <div class="apply-left">
-        <span class="eyebrow"><span class="num">06</span>Campus founders</span>
-        <h2 style="margin-top:18px;">Be the first<br/><span class="serif gradient-text">on your campus.</span></h2>
-        <p style="margin-top:18px; font-size:17px;">Butterfly grows one campus at a time, with a student founder on the ground. Apply below — if it's a fit, we'll send a swag kit, a launch playbook, and a small budget for your first campus event.</p>
-
-        <ul class="checklist" style="margin-top:32px;">
-          <li><div class="check">✓</div><div><strong>Direct line to the team</strong><span>Slack channel with the founders. Ship requests get prioritized.</span></div></li>
-          <li><div class="check">✓</div><div><strong>Launch budget</strong><span>Funds for a first event — coffee runs, kickbacks, whatever fits your campus.</span></div></li>
-          <li><div class="check">✓</div><div><strong>Swag, decks, IG kit</strong><span>Everything you need to launch in a week, not a semester.</span></div></li>
-          <li><div class="check">✓</div><div><strong>Real business experience</strong><span>Join a fast-growing team alongside seasoned professionals. The kind of resume line you can't get from a textbook.</span></div></li>
-        </ul>
-      </div>
-
-      <div class="apply-right">
-        <form class="apply-form" id="apply-form" novalidate>
-          <div class="form-row">
-            <label class="field-group">
-              <span>First name <em>*</em></span>
-              <input type="text" name="firstName" required autocomplete="given-name" placeholder="Alex" />
-            </label>
-            <label class="field-group">
-              <span>Last name <em>*</em></span>
-              <input type="text" name="lastName" required autocomplete="family-name" placeholder="Rivera" />
-            </label>
-          </div>
-
-          <label class="field-group">
-            <span>.edu email <em>*</em></span>
-            <input type="email" name="email" required autocomplete="email" placeholder="you@school.edu" pattern="^[^@\s]+@[^@\s]+\.[^@\s]+$" />
-          </label>
-
-          <div class="form-row">
-            <label class="field-group">
-              <span>University <em>*</em></span>
-              <input type="text" name="school" required placeholder="UCLA, Vanderbilt, Pitt…" />
-            </label>
-            <label class="field-group">
-              <span>Year <em>*</em></span>
-              <select name="year" required>
-                <option value="">Select…</option>
-                <option>Freshman</option>
-                <option>Sophomore</option>
-                <option>Junior</option>
-                <option>Senior</option>
-                <option>Grad</option>
-              </select>
-            </label>
-          </div>
-
-          <div class="form-row">
-            <label class="field-group">
-              <span>Major <em>*</em></span>
-              <input type="text" name="major" required placeholder="CS, Business, Bio…" />
-            </label>
-            <label class="field-group">
-              <span>Instagram handle</span>
-              <input type="text" name="instagram" placeholder="@yourhandle" autocomplete="off" />
-            </label>
-          </div>
-
-          <label class="field-group">
-            <span>Clubs, Greek life, sports, orgs you're in</span>
-            <input type="text" name="orgs" placeholder="Optional — but it helps. e.g. Sigma Chi, ASB, club soccer" />
-          </label>
-
-          <label class="field-group">
-            <span>Why Butterfly at your school? <em>*</em></span>
-            <textarea name="why" required rows="3" maxlength="400" placeholder="Two or three sentences. The stronger the why, the faster we move."></textarea>
-            <span class="counter"><span data-counter="why">0</span>/400</span>
-          </label>
-
-          <label class="field-group consent">
-            <input type="checkbox" name="consent" required />
-            <span>I'm a current student and I'm okay with Butterfly emailing me about this application. <em>*</em></span>
-          </label>
-
-          <button type="submit" class="btn btn-primary btn-block">Submit application</button>
-          <p class="form-foot">We read every application. You'll hear back within 5 days.</p>
-        </form>
-
-        <div class="apply-success" id="apply-success" hidden>
-          <div class="success-mark">✓</div>
-          <h3 style="margin-top:18px;">Application in.</h3>
-          <p style="margin-top:8px;">We'll be in touch within 5 days at the email you submitted. In the meantime, follow your local IG and download the app to see what students are already building.</p>
-          <div style="margin-top:28px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-            <a class="btn btn-primary" href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">Download for iOS</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="cta-band" id="download">
   <div class="aurora"></div>
   <div class="wrap">
     <div class="cta-card">
       <span class="eyebrow">Get the app</span>
-      <h2 style="margin-top:18px;">Vibe in. The moment is happening.</h2>
+      <h2 style="margin-top:18px;">Peek. The moment is happening.</h2>
       <p style="margin-top:14px; max-width:540px; margin-left:auto; margin-right:auto;">Free on the App Store. Sign up with your .edu, add your classes, drop a pin on your favorite spot.</p>
 
       <div class="cta-row" style="display:flex; justify-content:center; gap:12px; margin-top:28px; flex-wrap:wrap;">
@@ -2145,16 +2085,8 @@
         <p>Butterfly is a place to find your people — friends, study partners, or your next best friend. Some students do meet someone special. There's an opt-in status (Single, Taken, etc.) on profiles, but the app is built around real-world places and shared classes, not swiping. If dating's not your thing, leave the status off and the app works the same.</p>
       </details>
       <details>
-        <summary>What is a "Vibe" and why do chats expire after 4 hours?</summary>
-        <p>A Vibe is a live group chat tied to a place — a café, dorm lounge, lecture hall, concert. Only people physically there can join. The 4-hour expiration keeps the conversation in the moment: when the room empties, the chat fades. Class and community chats stay around — those are the persistent ones.</p>
-      </details>
-      <details>
         <summary>Is there an Android app?</summary>
         <p>iOS only right now. We're focused on getting class chats right at every campus we launch before splitting effort across platforms.</p>
-      </details>
-      <details>
-        <summary>Can professors or my school see my chats?</summary>
-        <p>No. Butterfly is independent of your university — we're not a registrar tool. Schools can't read chats, can't see your account, and can't get your data. Same for parents and recruiters.</p>
       </details>
       <details>
         <summary>What happens to my data when I drop a class?</summary>
@@ -2173,7 +2105,7 @@
           <div class="logo">🦋</div>
           <span>Butterfly</span>
         </a>
-        <p style="margin:0; max-width: 320px;">Find your people on campus. Real-world moments, live group chats. Built by students, for students.</p>
+        <p style="margin:0; max-width: 320px;">Find your people on campus.<br/>Peek. Guess. Say hi.<br/>A playful way to turn curiosity into real conversations.</p>
         <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
           <span class="pill"><svg class="icn icn-sm" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> .edu verified</span>
           <span class="pill"><svg class="icn icn-sm" viewBox="0 0 24 24"><circle cx="12" cy="10" r="3"/><path d="M12 21s-7-7-7-12a7 7 0 0 1 14 0c0 5-7 12-7 12z"/></svg> Built in LA</span>
@@ -2183,7 +2115,6 @@
         <h4>Product</h4>
           <a href="#how">How it works</a>
         <a href="#campuses">Campuses</a>
-        <a href="#feed">Live campus feed</a>
         <a href="#faq">FAQ</a>
         <a href="https://apps.apple.com/us/app/butterfly-social-network/id6749237409" target="_blank" rel="noopener">Download for iOS</a>
       </div>
@@ -2432,105 +2363,6 @@
     next?.addEventListener('click', () => { const i = Math.min(slides.length - 1, activeIndex() + 1); slides[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' }); });
   })();
 
-  // ---------- Live campus feed carousel ----------
-  const feedState = { school: 'all', items: [], loaded: false };
-
-  function fmtFeedDate(iso) {
-    if (!iso) return '';
-    const d = new Date(iso);
-    const now = new Date();
-    const diffMs = d - now;
-    const diffDaysAbs = Math.abs(Math.round(diffMs / 86400000));
-    if (diffMs < 0) {
-      // past — show "X hr ago" / "X day ago"
-      const hoursAgo = Math.round(-diffMs / 3600000);
-      if (hoursAgo < 1) return 'just now';
-      if (hoursAgo < 24) return hoursAgo + 'h ago';
-      return diffDaysAbs + 'd ago';
-    } else {
-      if (diffDaysAbs === 0) return 'Today, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      if (diffDaysAbs === 1) return 'Tomorrow, ' + d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-      if (diffDaysAbs < 7) return d.toLocaleDateString([], { weekday: 'short', hour: 'numeric', minute: '2-digit' });
-      return d.toLocaleDateString([], { month: 'short', day: 'numeric' });
-    }
-  }
-
-  function escapeHtml(s = '') {
-    return String(s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;')
-      .replace(/'/g, '&#39;');
-  }
-
-  function renderCarousel() {
-    const car = document.getElementById('carousel');
-    if (!car) return;
-    if (!feedState.loaded) return; // still loading
-
-    let items = feedState.items.slice();
-    if (feedState.school !== 'all') items = items.filter((i) => i.school === feedState.school);
-
-    if (items.length === 0) {
-      car.innerHTML = `<div class="feed-empty">No items right now. Check back soon — sources refresh every 5 minutes.</div>`;
-      return;
-    }
-
-    car.innerHTML = items.map((it) => {
-      const kindLabel = it.kind === 'athletics'
-        ? 'Game'
-        : it.kind === 'news'
-          ? 'News'
-          : (it.category || 'discussion');
-      const dateLabel = fmtFeedDate(it.date);
-      const stat = it.kind === 'discussion'
-        ? `<span class="stat">↑ ${it.score || 0} · 💬 ${it.comments || 0}</span>`
-        : (dateLabel ? `<span class="stat">⏰ ${escapeHtml(dateLabel)}</span>` : '');
-      return `
-        <a class="feed-card" href="${escapeHtml(it.url)}" target="_blank" rel="noopener">
-          <div class="card-head">
-            <span class="school-pill ${it.school.toLowerCase()}">${it.school}</span>
-            <span class="kind-pill">${kindLabel}</span>
-          </div>
-          <div class="card-title">${escapeHtml(it.title)}</div>
-          <div class="card-foot">
-            <span class="source">${escapeHtml(it.source || '')}</span>
-            ${stat}
-          </div>
-        </a>
-      `;
-    }).join('');
-  }
-
-  fetch('/api/feed')
-    .then((r) => r.json())
-    .then((d) => {
-      feedState.items = (d && d.items) || [];
-      feedState.loaded = true;
-      renderCarousel();
-    })
-    .catch(() => {
-      feedState.loaded = true;
-      const car = document.getElementById('carousel');
-      if (car) car.innerHTML = `<div class="feed-empty">Couldn't reach campus sources right now. Try again in a minute.</div>`;
-    });
-
-  document.querySelectorAll('.feed-tab').forEach((t) => {
-    t.addEventListener('click', () => {
-      document.querySelectorAll('.feed-tab').forEach((x) => x.classList.remove('active'));
-      t.classList.add('active');
-      feedState.school = t.dataset.school;
-      renderCarousel();
-    });
-  });
-
-  document.querySelector('.car-prev')?.addEventListener('click', () => {
-    document.getElementById('carousel').scrollBy({ left: -340, behavior: 'smooth' });
-  });
-  document.querySelector('.car-next')?.addEventListener('click', () => {
-    document.getElementById('carousel').scrollBy({ left: 340, behavior: 'smooth' });
-  });
 </script>
 
 <!-- Peek loop carousel -->
@@ -2539,7 +2371,7 @@
   const track = document.getElementById('peek-track');
   if (!track) return;
   const dots  = Array.from(document.querySelectorAll('#peek-dots .peek-dot'));
-  const steps = Array.from(document.querySelectorAll('.peek-legend-step'));
+  const cards = Array.from(document.querySelectorAll('#peek-copy .peek-copy-card'));
   const slides = Array.from(track.querySelectorAll('.peek-slide'));
   const total = slides.length;
   let idx = 0;
@@ -2549,8 +2381,22 @@
     idx = (n + total) % total;
     track.style.transform = `translateX(-${idx * 100}%)`;
     dots.forEach((d, i) => d.classList.toggle('active', i === idx));
-    steps.forEach((s, i) => s.classList.toggle('active', i === idx));
+    slides.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    // re-trigger entrance animation by removing+adding active class
+    cards.forEach((c, i) => {
+      if (i === idx) {
+        c.classList.remove('active');
+        // force reflow so the animation restarts cleanly
+        void c.offsetWidth;
+        c.classList.add('active');
+      } else {
+        c.classList.remove('active');
+      }
+    });
   };
+
+  // initialize first slide as active
+  slides[0]?.classList.add('is-active');
   const next = () => go(idx + 1);
   const prev = () => go(idx - 1);
 
@@ -2560,7 +2406,6 @@
   document.getElementById('peek-next')?.addEventListener('click', () => { stopAuto(); next(); startAuto(); });
   document.getElementById('peek-prev')?.addEventListener('click', () => { stopAuto(); prev(); startAuto(); });
   dots.forEach(d => d.addEventListener('click', () => { stopAuto(); go(parseInt(d.dataset.index,10)); startAuto(); }));
-  steps.forEach(s => s.addEventListener('click', () => { stopAuto(); go(parseInt(s.dataset.index,10)); startAuto(); }));
 
   // pause on hover
   const carousel = document.getElementById('peek-carousel');
