@@ -122,7 +122,7 @@
       </div>
       <div class="stat">
         <div class="label">Auth</div>
-        <div class="value">.edu + Sign in with Apple</div>
+        <div class="value">.edu magic link</div>
         <p>One-time email verification. No passwords stored on our servers.</p>
       </div>
       <div class="stat">
@@ -133,10 +133,9 @@
     </div>
 
     <h2>1. Authentication</h2>
-    <p>Butterfly uses two authentication paths and intentionally avoids storing passwords on our servers:</p>
+    <p>Butterfly intentionally avoids storing passwords on our servers. Authentication is handled through a single path:</p>
     <ul>
       <li><strong>.edu email magic links.</strong> Students enter their school email. We send a one-time link from a verified sender. Clicking the link inside our app verifies the device and creates the session. Links expire in 15 minutes and are single-use.</li>
-      <li><strong>Sign in with Apple.</strong> Optional. We accept the private relay email Apple provides — we don't try to deanonymize it.</li>
     </ul>
     <p>Sessions are device-scoped. Compromising a device compromises only that device's session. Sessions can be revoked from inside the Butterfly app under Settings → Devices.</p>
 
